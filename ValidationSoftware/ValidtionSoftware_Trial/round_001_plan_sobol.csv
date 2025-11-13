@@ -1,0 +1,6 @@
+trial_index,well_number,f_per_mol,equiv_nucleophile,effective_voltage,solvent,salt,ce
+0,1,4,2,2.422233224,DMF,NaOTf,NiChrome
+1,2,2,4,0.642982982,DMSO,KPF6,Cu
+2,3,2,2,1.767653006,DMF,NaOTf,Zn
+3,4,5,5,0.125731949,NMP,LiBF4,Pb
+4,5,1,1,1.929655846,DMSO,NaBF4,Pb

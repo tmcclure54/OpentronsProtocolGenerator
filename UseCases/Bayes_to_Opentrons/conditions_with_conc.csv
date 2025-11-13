@@ -1,0 +1,6 @@
+trial_index,well_number,f_per_mol,equiv_nucleophile,effective_voltage,solvent,salt,ce,c_substrate_M,c_salt_M,c_benzamide_M,receiving well location,total_uL,receiving_slot
+0,1,4,2,2.422233224,DMF,NaOTf,NiChrome,0.05,0.1,0.1,A1,425.0,5
+1,2,2,4,0.642982982,DMSO,KPF6,Cu,0.05,0.1,0.2,B1,425.0,5
+2,3,2,2,1.767653006,DMF,NaOTf,Zn,0.05,0.1,0.1,C1,425.0,5
+3,4,5,5,0.125731949,NMP,LiBF4,Pb,0.05,0.1,0.25,D1,425.0,5
+4,5,1,1,1.929655846,DMSO,NaBF4,Pb,0.05,0.1,0.05,E1,425.0,5

@@ -1,0 +1,14 @@
+stock name,volume(ul),labware location,well location
+DMF_neat,500,1,A1
+DMSO_neat,500,1,A2
+NMP_neat,500,1,A3
+DMF_NaOTf,500,1,B1
+DMSO_KPF6,500,1,B2
+DMSO_NaBF4,500,1,B3
+NMP_LiBF4,500,1,B4
+DMF_substrate,500,1,B5
+DMSO_substrate,500,1,C1
+NMP_substrate,500,1,C2
+DMF_benzamide,500,1,C3
+DMSO_benzamide,500,1,C4
+NMP_benzamide,500,1,C5
