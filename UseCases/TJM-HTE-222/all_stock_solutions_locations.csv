@@ -1,0 +1,10 @@
+labware locaiton,well location,Solvent,contents,concentration,stock name
+7,A1,MeCN,none,,MeCN_neat
+7,A2,Propionitrile,none,,Propionitrile_neat
+7,A5,MeCN,benzamide,0.5,MeCN_benzamide_0.5M
+7,B1,Propionitrile,benzamide,0.5,Propionitrile_benzamide_0.5M
+7,B2,MeCN,substrate,0.2,MeCN_substrate_0.2M
+7,B3,"Propionitrile
+",substrate,0.2,Propionitrile_substrate_0.2M
+7,A3,MeCN,KPF6,0.4,MeCN_KPF6_0.4M
+7,A4,Propionitrile,KPF6,0.4,Propionitrile_KPF6_0.4M

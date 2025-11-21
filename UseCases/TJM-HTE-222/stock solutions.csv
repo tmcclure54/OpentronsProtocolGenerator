@@ -1,0 +1,9 @@
+stock name,volume(ul),labware location,well location
+MeCN_neat,700,7,A1
+Propionitrile_neat,700,7,A2
+MeCN_benzamide_0.5M,700,7,A5
+Propionitrile_benzamide_0.5M,700,7,B1
+MeCN_substrate_0.2M,700,7,B2
+Propionitrile_substrate_0.2M,700,7,B3
+MeCN_KPF6_0.4M,700,7,A3
+Propionitrile_KPF6_0.4M,700,7,A4

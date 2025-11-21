@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="9e24c898-3366-4260-ac1f-e236df0a86f1" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/10_reaction_test/LCMS_sample_prep/labware information_allStdVials.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/10_reaction_test/LCMS_sample_prep/transfers.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/10_reaction_test/Reaction_prep/campaign_test_10_reactions_round_001_sobol_1_plan_sobol.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/10_reaction_test/Reaction_prep/labware information_allStdVials.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/10_reaction_test/Reaction_prep/stock solutions.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/10_reaction_test/Reaction_prep/well_plate_mapping.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/CalibrationCruve_TJM_11_15_25.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/CalibrationCruve_TJM_11_17_25_troubleshooting.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/CalibrationCurve_SamplePrep.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/CalibrationCurve_SamplePrep_allStdVials.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/CalibrationCurve_SamplePrep_plasticVials.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/TJM-HTE-223-samples.xlsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/all_stock_solutions_locations.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/labware information.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/labware information_allStdVials.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/stock solutions.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/transfers.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/~$TJM-HTE-223-samples.xlsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/TJM-HTE-222/all_stock_solutions_locations.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/TJM-HTE-222/labware information.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/TJM-HTE-222/stock solutions.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/UseCases/TJM-HTE-222/well_plate_mapping.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep/stock solutions.csv" beforeDir="false" afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep/stock solutions.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep/transfers.csv" beforeDir="false" afterPath="$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep/transfers.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ValidationSoftware/ValidtionSoftware_Trial/all_stock_solutions_locations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/ValidationSoftware/ValidtionSoftware_Trial/all_stock_solutions_locations.csv" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="357bGb6qihuOgEFlnHzPC98MyIp" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.Bayes_to_Opentrons_bridge.executor": "Run",
+    "Python.OpentronsProtocolGenerator_V1.executor": "Run",
+    "Python.Visualizer.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "develop",
+    "last_opened_file_path": "C:/Users/timot/PycharmProjects/CHEM_V_507/Midterm_Problems/OpentronsProtocolGenerator/10_reaction_test/LCMS_sample_prep",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\timot\PycharmProjects\CHEM_V_507\Midterm_Problems\OpentronsProtocolGenerator\10_reaction_test\LCMS_sample_prep" />
+      <recent name="C:\Users\timot\PycharmProjects\CHEM_V_507\Midterm_Problems\OpentronsProtocolGenerator\10_reaction_test" />
+      <recent name="C:\Users\timot\PycharmProjects\CHEM_V_507\Midterm_Problems\OpentronsProtocolGenerator\UseCases\CalibrationCurve_SamplePrep_2" />
+      <recent name="C:\Users\timot\PycharmProjects\CHEM_V_507\Midterm_Problems\OpentronsProtocolGenerator\UseCases" />
+      <recent name="C:\Users\timot\PycharmProjects\CHEM_V_507\Midterm_Problems\OpentronsProtocolGenerator\UseCases\TJM-HTE-222" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\timot\PycharmProjects\CHEM_V_507\Midterm_Problems\OpentronsProtocolGenerator\10_reaction_test\Reaction_prep" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-PY-242.24807.21" />
+        <option value="bundled-python-sdk-00717045f1d3-399fe30bd8c1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-242.24807.21" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9e24c898-3366-4260-ac1f-e236df0a86f1" name="Changes" comment="" />
+      <created>1762463962521</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1762463962521</updated>
+      <workItem from="1762463963659" duration="899000" />
+      <workItem from="1762542814275" duration="9000" />
+      <workItem from="1762988957532" duration="3637000" />
+      <workItem from="1762999604743" duration="3949000" />
+      <workItem from="1763236576882" duration="877000" />
+      <workItem from="1763237467970" duration="5574000" />
+      <workItem from="1763257714174" duration="1139000" />
+      <workItem from="1763420459147" duration="1553000" />
+      <workItem from="1763437183175" duration="7167000" />
+      <workItem from="1763495367726" duration="120000" />
+      <workItem from="1763603304060" duration="15954000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/UseCases/CalibrationCurve_SamplePrep_2/CalibrationCruve_TJM_11_17_25_troubleshooting.py</url>
+          <line>100</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$Visualizer.coverage" NAME="Visualizer Coverage Results" MODIFIED="1763441867160" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ValidationSoftware" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$Bayes_to_Opentrons_bridge.coverage" NAME="Bayes_to_Opentrons_bridge Coverage Results" MODIFIED="1763679028210" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/10_reaction_test/Reaction_prep" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_V1.coverage" NAME="OpentronsProtocolGenerator_V1 Coverage Results" MODIFIED="1763679180874" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>

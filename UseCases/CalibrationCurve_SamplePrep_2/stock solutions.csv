@@ -1,0 +1,4 @@
+stock name,volume(ul),labware location,well location
+MeCN_neat,10000,7,A1
+Water_neat,10000,7,A2
+Pdt_1_3_mg_mL,1000,5,A1

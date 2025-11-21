@@ -18,7 +18,7 @@ SALT_TARGET_M = 0.10
 # Optimizer CSV must include these (now using well_number):
 REQUIRED_OPT_COLS = [
     "well_number", "f_per_mol", "equiv_nucleophile",
-    "effective_voltage", "solvent", "salt", "ce"
+    "delta_voltage", "solvent", "salt", "ce"
 ]
 
 EXPECTED_STOCK_COLS = {
