@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="17c2749c-6179-45f3-993e-f2f459497d2f" name="Changes" comment="Added Opt1_Sobol_Reaction_Setup folders/files" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ecmcfee&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ecmcfee/OpentronsProtocolGenerator.git&quot;,
+    &quot;accountId&quot;: &quot;492708b9-19f0-4c22-a43c-42a6b651da96&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="2zKcU7s9uxnAjIU5SgSQVgp3mA8" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.Bayes_to_Opentrons_bridge.executor": "Run",
+    "Python.Bayesian_to_Protocol_V2.executor": "Run",
+    "Python.GeneratedProtocol.executor": "Run",
+    "Python.OpenTronsProtocolGenerator_Fixed-3.executor": "Run",
+    "Python.OpentronsProtocolGenerator.executor": "Debug",
+    "Python.OpentronsProtocolGenerator_V1.executor": "Run",
+    "Python.OpentronsProtocolGenerator_V2.executor": "Run",
+    "Python.OpentronsProtocolGenerator_fixed.executor": "Debug",
+    "Python.OpentronsProtocolGenerator_fixed2.executor": "Run",
+    "Python.OpentronsProtocolGenerator_with_priority_p1000_mix.executor": "Run",
+    "Python.Visualizer.executor": "Run",
+    "Python.test.executor": "Debug",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "Feature__Improved__BayesToOpentrons",
+    "last_opened_file_path": "C:/Users/mcfee/Documents/GitHub/OpentronsProtocolGenerator/UseCases/DepthTesting_4dram",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\DepthTesting_4dram" />
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\TJM-HTE-225" />
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\Bayes_to_Opentrons\V2" />
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\Opt1_Sobol_Round_1" />
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\HTE_Reaction_SamplePrep" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\junk" />
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-PY-241.19416.19" />
+        <option value="bundled-python-sdk-337b0a7a993a-2767605e8bc2-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-241.19416.19" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="17c2749c-6179-45f3-993e-f2f459497d2f" name="Changes" comment="" />
+      <created>1751483218165</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1751483218165</updated>
+      <workItem from="1751483219434" duration="308000" />
+      <workItem from="1751565537088" duration="419000" />
+      <workItem from="1757455742474" duration="1406000" />
+      <workItem from="1757464888924" duration="17000" />
+      <workItem from="1757465777341" duration="781000" />
+      <workItem from="1757534429544" duration="634000" />
+      <workItem from="1759442002633" duration="16648000" />
+      <workItem from="1761590587968" duration="15463000" />
+      <workItem from="1761681364679" duration="2019000" />
+      <workItem from="1761702317325" duration="4000" />
+      <workItem from="1761772624626" duration="3231000" />
+      <workItem from="1761845980488" duration="12128000" />
+      <workItem from="1761931093199" duration="7245000" />
+      <workItem from="1761951664448" duration="1597000" />
+      <workItem from="1762126253077" duration="1248000" />
+      <workItem from="1762205465169" duration="2319000" />
+      <workItem from="1762387197016" duration="2200000" />
+      <workItem from="1762464034239" duration="4361000" />
+      <workItem from="1762544711070" duration="5067000" />
+      <workItem from="1762969644480" duration="14307000" />
+      <workItem from="1763068075416" duration="6543000" />
+      <workItem from="1763170863105" duration="918000" />
+      <workItem from="1763233218927" duration="19000" />
+      <workItem from="1763236736660" duration="2724000" />
+      <workItem from="1763396212540" duration="924000" />
+      <workItem from="1763411494194" duration="37000" />
+      <workItem from="1763420433810" duration="1366000" />
+      <workItem from="1763428342815" duration="18000" />
+      <workItem from="1763484061958" duration="2109000" />
+      <workItem from="1763497134831" duration="11000" />
+      <workItem from="1763507658384" duration="5164000" />
+      <workItem from="1763667220390" duration="2627000" />
+    </task>
+    <task id="LOCAL-00001" summary="Initial commit">
+      <option name="closed" value="true" />
+      <created>1751483401964</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1751483401964</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Updated to work with Opentrons API V 2.15.&#10;manually added check for max 200 uL dispensing, added functionality to break up larger dispensing operations to be greater than or equal to 200 uL.&#10;&#10;Heater shaker not currently supported.">
+      <option name="closed" value="true" />
+      <created>1759517014030</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1759517014030</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Added 'pipette.touch_tip(...)' for every dispense operation.">
+      <option name="closed" value="true" />
+      <created>1759525456667</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1759525456667</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Added:&#10;Load p1000 to 'right' position if a p1000 tips rack is loaded.&#10;Uses p1000 if transfer volume is &gt;200 uL.&#10;Added 'mix' functionality (specified in transfers.csv 'mix' column (yes or none)&#10;Not tested: transfer.csv headers 'mix reps','mix volume','mix each chunk'&#10;&#10;Added 'priority' column in transfer.csv, transfers run in order of priority (overrulling other sorting). Priority 1 runs before priority 2, etc.">
+      <option name="closed" value="true" />
+      <created>1761615075108</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1761615075108</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Added:&#10;Load p1000 to 'right' position if a p1000 tips rack is loaded.&#10;Uses p1000 if transfer volume is &gt;200 uL.&#10;Added 'mix' functionality (specified in transfers.csv 'mix' column (yes or none)&#10;Not tested: transfer.csv headers 'mix reps','mix volume','mix each chunk'&#10;&#10;Added 'priority' column in transfer.csv, transfers run in order of priority (overrulling other sorting). Priority 1 runs before priority 2, etc.">
+      <option name="closed" value="true" />
+      <created>1761856147449</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1761856147449</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Added:&#10;Load p1000 to 'right' position if a p1000 tips rack is loaded.&#10;Uses p1000 if transfer volume is &gt;200 uL.&#10;Added 'mix' functionality (specified in transfers.csv 'mix' column (yes or none)&#10;Not tested: transfer.csv headers 'mix reps','mix volume','mix each chunk'&#10;&#10;Added 'priority' column in transfer.csv, transfers run in order of priority (overrulling other sorting). Priority 1 runs before priority 2, etc.">
+      <option name="closed" value="true" />
+      <created>1761868188523</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1761868188523</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Added:&#10;Load p1000 to 'right' position if a p1000 tips rack is loaded.&#10;Uses p1000 if transfer volume is &gt;200 uL.&#10;Added 'mix' functionality (specified in transfers.csv 'mix' column (yes or none)&#10;Not tested: transfer.csv headers 'mix reps','mix volume','mix each chunk'&#10;&#10;Added 'priority' column in transfer.csv, transfers run in order of priority (overrulling other sorting). Priority 1 runs before priority 2, etc.">
+      <option name="closed" value="true" />
+      <created>1761951503646</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1761951503646</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Cleaned up repo.&#10;Added specific usecase examples. &#10;&#10;Changed TouchTip-Mix Sequence,&#10;now the sequence will mix prior to touch-tip operation.">
+      <option name="closed" value="true" />
+      <created>1761952435750</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1761952435750</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Cleaned up repo.&#10;Added specific usecase examples. &#10;&#10;Changed TouchTip-Mix Sequence,&#10;now the sequence will mix prior to touch-tip operation.">
+      <option name="closed" value="true" />
+      <created>1761952449838</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1761952449838</updated>
+    </task>
+    <task id="LOCAL-00010" summary="Added Visualizer&#10;Added Bayesian_to_Protocol_Bridge">
+      <option name="closed" value="true" />
+      <created>1762999543681</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1762999543683</updated>
+    </task>
+    <task id="LOCAL-00011" summary="New cal Curve sample prep (standard vials)">
+      <option name="closed" value="true" />
+      <created>1763236810522</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1763236810522</updated>
+    </task>
+    <task id="LOCAL-00012" summary="Added Opt1_Sobol_Reaction_Setup folders/files">
+      <option name="closed" value="true" />
+      <created>1763421747904</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1763421747904</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Initial commit" />
+    <MESSAGE value="Updated to work with Opentrons API V 2.15.&#10;manually added check for max 200 uL dispensing, added functionality to break up larger dispensing operations to be greater than or equal to 200 uL.&#10;&#10;Heater shaker not currently supported." />
+    <MESSAGE value="Added 'pipette.touch_tip(...)' for every dispense operation." />
+    <MESSAGE value="Added:&#10;Load p1000 to 'right' position if a p1000 tips rack is loaded.&#10;Uses p1000 if transfer volume is &gt;200 uL.&#10;Added 'mix' functionality (specified in transfers.csv 'mix' column (yes or none)&#10;Not tested: transfer.csv headers 'mix reps','mix volume','mix each chunk'&#10;&#10;Added 'priority' column in transfer.csv, transfers run in order of priority (overrulling other sorting). Priority 1 runs before priority 2, etc." />
+    <MESSAGE value="Cleaned up repo.&#10;Added specific usecase examples. &#10;&#10;Changed TouchTip-Mix Sequence,&#10;now the sequence will mix prior to touch-tip operation." />
+    <MESSAGE value="Added Visualizer&#10;Added Bayesian_to_Protocol_Bridge" />
+    <MESSAGE value="New cal Curve sample prep (standard vials)" />
+    <MESSAGE value="Added Opt1_Sobol_Reaction_Setup folders/files" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Opt1_Sobol_Reaction_Setup folders/files" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/OpentronsProtocolGenerator_V0.py</url>
+          <line>141</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/UseCases/Bayes_to_Opentrons/Bayes_to_Opentrons_bridge.py</url>
+          <line>38</line>
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$test.coverage" NAME="test Coverage Results" MODIFIED="1759447989369" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_V2.coverage" NAME="OpentronsProtocolGenerator_V2 Coverage Results" MODIFIED="1759452364730" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator.coverage" NAME="OpentronsProtocolGenerator Coverage Results" MODIFIED="1761602056158" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_V1.coverage" NAME="OpentronsProtocolGenerator_V1 Coverage Results" MODIFIED="1763669109872" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$GeneratedProtocol.coverage" NAME="GeneratedProtocol Coverage Results" MODIFIED="1759519405500" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_fixed2.coverage" NAME="OpentronsProtocolGenerator_fixed2 Coverage Results" MODIFIED="1761606037613" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_fixed.coverage" NAME="OpentronsProtocolGenerator_fixed Coverage Results" MODIFIED="1761605674915" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$Visualizer.coverage" NAME="Visualizer Coverage Results" MODIFIED="1763420439121" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ValidationSoftware" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$Bayes_to_Opentrons_bridge.coverage" NAME="Bayes_to_Opentrons_bridge Coverage Results" MODIFIED="1763421590506" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/UseCases/Bayes_to_Opentrons" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpenTronsProtocolGenerator_Fixed_3.coverage" NAME="OpenTronsProtocolGenerator_Fixed-3 Coverage Results" MODIFIED="1761608486176" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_with_priority_p1000_mix.coverage" NAME="OpentronsProtocolGenerator_with_priority_p1000_mix Coverage Results" MODIFIED="1761869552447" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>
