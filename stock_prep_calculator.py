@@ -1,6 +1,9 @@
+import argparse
+import sys
+
+import numpy as np
 import pandas as pd
 from tkinter import filedialog
-import numpy as np
 
 mw_dict = {
     'substrate': 185.26,
@@ -70,19 +73,35 @@ def stock_prep_main(stock_list_dir, stock_prep_out_dir, labware_info_filedir):
     print()
     stock_prep_df.to_csv(stock_prep_out_dir + '/stock_prep_masses.csv', index=False)
 
+def _build_cli():
+    parser = argparse.ArgumentParser(description="Calculate stock prep masses")
+    parser.add_argument("--stocks", required=True, help="all_stock_solutions_locations.csv")
+    parser.add_argument("--labware", required=True, help="labware information.csv")
+    parser.add_argument("--dest", required=True, help="Output directory")
+    return parser
+
+
+def cli_main(argv=None):
+    parser = _build_cli()
+    args = parser.parse_args(argv)
+    stock_prep_main(args.stocks, args.dest, args.labware)
+    print(f"Stock prep CSV written to: {args.dest}")
+
+
 if __name__ == "__main__":
-    stock_list_dir = filedialog.askopenfilename(
-        title="Select all_stock_solution_locations.csv file")
+    if len(sys.argv) > 1:
+        cli_main()
+    else:
+        stock_list_dir = filedialog.askopenfilename(
+            title="Select all_stock_solution_locations.csv file")
 
-    labware_info_filedir = filedialog.askopenfilename(
-        title = 'Select labware location.csv'
-    )
+        labware_info_filedir = filedialog.askopenfilename(
+            title='Select labware location.csv'
+        )
 
-    stock_prep_out_dir = filedialog.askdirectory(title="Select output folder")
+        stock_prep_out_dir = filedialog.askdirectory(title="Select output folder")
 
-
-
-    stock_prep_main(stock_list_dir,stock_prep_out_dir, labware_info_filedir)
+        stock_prep_main(stock_list_dir, stock_prep_out_dir, labware_info_filedir)
 
 
 

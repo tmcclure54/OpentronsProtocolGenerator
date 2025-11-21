@@ -1,8 +1,10 @@
-import os
-import math
+import argparse
 import json
+import math
+import os
+import sys
 from dataclasses import dataclass
-from typing import Dict, List, Tuple, Optional
+from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 import tkinter as tk
@@ -889,8 +891,31 @@ def run_pipeline(
     print(f"Saved labware info to: {labware_csv_out}")
     print(f"Saved transfers to: {transfers_csv_out}")
 
+    return {
+        "stock_csv": stock_csv_out,
+        "labware_csv": labware_csv_out,
+        "transfers_csv": transfers_csv_out,
+        "estimated_tips": {"p300": tips_p300, "p1000": tips_p1000},
+    }
 
-def main():
+
+def _build_cli() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Run the Bayes → Opentrons bridge")
+    parser.add_argument("--bayes-csv", required=True, help="CSV from Bayesian optimizer")
+    parser.add_argument("--all-stocks", required=True, help="all_possible_stocks.csv")
+    parser.add_argument("--well-map", required=True, help="well_plate_mapping.csv")
+    parser.add_argument("--stock-catalog", required=True, help="stock_labware_catalog.csv")
+    parser.add_argument("--dest", required=True, help="Output directory")
+    parser.add_argument("--total-volume", type=float, default=DEFAULT_TOTAL_VOLUME_UL, help="Total reaction volume per well (µL)")
+    parser.add_argument("--substrate-m", type=float, default=DEFAULT_SUBSTRATE_M, help="Target substrate concentration (M)")
+    parser.add_argument("--salt-m", type=float, default=DEFAULT_SALT_M, help="Target salt concentration (M)")
+    parser.add_argument("--max-fill", type=float, default=DEFAULT_MAX_FILL_FRACTION, help="Max vial fill fraction")
+    parser.add_argument("--receiving-slot", type=int, default=DEFAULT_RECEIVING_SLOT, help="Deck slot for receiving plate")
+    parser.add_argument("--receiving-labware", default="ecmcustom_40_wellplate_881.3ul", help="Receiving labware title")
+    return parser
+
+
+def launch_gui():
     root = tk.Tk()
     root.withdraw()
 
@@ -1007,5 +1032,28 @@ def main():
         root.destroy()
 
 
+def cli_main(argv=None):
+    parser = _build_cli()
+    args = parser.parse_args(argv)
+    outputs = run_pipeline(
+        bayes_csv=args.bayes_csv,
+        all_possible_stocks_csv=args.all_stocks,
+        well_plate_mapping_csv=args.well_map,
+        stock_labware_catalog_csv=args.stock_catalog,
+        dest_folder=args.dest,
+        total_volume_ul=args.total_volume,
+        substrate_m=args.substrate_m,
+        salt_m=args.salt_m,
+        max_fill_fraction=args.max_fill,
+        receiving_slot=args.receiving_slot,
+        receiving_labware_title=args.receiving_labware,
+    )
+    for k, v in outputs.items():
+        print(f"{k}: {v}")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        cli_main()
+    else:
+        launch_gui()

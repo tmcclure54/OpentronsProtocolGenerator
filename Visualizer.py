@@ -1,10 +1,11 @@
 # deck_validator_app.py
 # ... (unchanged header/comment from previous version) ...
 
+import argparse
 import json, math, os, sys, subprocess
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
 from collections import defaultdict
+from tkinter import filedialog, messagebox, ttk
 
 import pandas as pd
 import matplotlib
@@ -349,6 +350,30 @@ class DeckApp(tk.Tk):
         except Exception as e:
             messagebox.showerror("Load error", str(e))
 
+    def load_from_paths(self, stock_path: str, labware_path: str, xfers_path: str, json_paths):
+        try:
+            stocks_raw = pd.read_csv(stock_path)
+            self.stocks_df, self.stocks_cols = normalize_stocks(stocks_raw)
+
+            self.labware_df = pd.read_csv(labware_path)
+            c_title = _must_col(self.labware_df, ["labware_title", "labware title"], "labware_title")
+            c_loc = _must_col(self.labware_df, ["location", "slot"], "location")
+            self.labware_df[c_loc] = self.labware_df[c_loc].astype(int)
+
+            self.transfers_df, self.xfer_cols = normalize_transfers(pd.read_csv(xfers_path))
+            self.to_dst, self.from_src = build_post_maps(self.transfers_df, self.xfer_cols)
+
+            self.labware_defs.clear()
+            for p in json_paths:
+                lw = load_labware_json(p)
+                self.labware_defs[lw.load_name] = lw
+
+            self.index_initial_stocks()
+            self.status.config(text="Loaded ✓  (click a well or use Highlight)")
+            self.redraw()
+        except Exception as exc:
+            messagebox.showerror("Load error", str(exc))
+
     def index_initial_stocks(self):
         self.stock_index = {}
         L, W, N, V = (self.stocks_cols["labware"], self.stocks_cols["well"],
@@ -500,9 +525,26 @@ class DeckApp(tk.Tk):
         self.fig.savefig(path, dpi=200)
         messagebox.showinfo("Saved", f"Saved image to:\n{path}")
 
-def main():
+def _build_cli():
+    parser = argparse.ArgumentParser(description="Visualize Opentrons deck layout")
+    parser.add_argument("--stocks", help="all_stock_solutions_locations.csv")
+    parser.add_argument("--labware", help="labware information.csv")
+    parser.add_argument("--transfers", help="transfers.csv")
+    parser.add_argument("--labware-json", nargs="*", default=[], help="Labware definition JSON files")
+    return parser
+
+
+def main(argv=None):
+    parser = _build_cli()
+    args = parser.parse_args(argv)
+
     app = DeckApp()
+
+    if args.stocks and args.labware and args.transfers and args.labware_json:
+        app.after(100, lambda: app.load_from_paths(args.stocks, args.labware, args.transfers, args.labware_json))
+
     app.mainloop()
+
 
 if __name__ == "__main__":
     main()
