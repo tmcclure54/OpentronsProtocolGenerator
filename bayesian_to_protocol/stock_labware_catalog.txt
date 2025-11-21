@@ -1,0 +1,3 @@
+labware_title	capacity_ul	n_wells	dead_volume_ul	max_copies
+20mlscintvials_12_wellplate_20000ul	19000	12	1000	2
+ecmcustom_15_tuberack_14780ul	13500	15	500	2
