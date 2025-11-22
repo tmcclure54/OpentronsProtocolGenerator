@@ -1,8 +1,11 @@
+import argparse
+import math
+import re
+import sys
+
+import pandas as pd
 import tkinter as tk
 from tkinter import filedialog, messagebox
-import math
-import pandas as pd
-import re
 
 MAX_P300_HOLD_UL = 200   # hard cap for p300 holds/dispenses
 MAX_P1000_HOLD_UL = 900  # hard cap for p1000 holds/dispenses
@@ -236,15 +239,25 @@ def generate_protocol(stock_data: pd.DataFrame, labware_data: pd.DataFrame, oper
     tiprack_1000_vars = []
     tiprack_any = []
 
+    # keep separate counters so multiple racks of same size get unique names
+    tiprack_counters = {}  # size_str -> count
+
     for _, lw in labware_data.iterrows():
         title = str(lw['labware_title']).strip()
         loc = int(lw['location'])
+
         if 'tiprack' in title.lower():
+            # try to extract the volume, e.g. "200ul", "1000 ul"
             m = re.search(r'(\d{2,4})\s*ul', title, re.IGNORECASE)
             size = (m.group(1) + 'ul') if m else 'tips'
-            var = f"tiprack_{size}"
+
+            tiprack_counters[size] = tiprack_counters.get(size, 0) + 1
+            idx = tiprack_counters[size]
+            var = f"tiprack_{size}_{idx}"
+
             content.append(f"    {var} = protocol.load_labware('{title}', {loc})")
             tiprack_any.append(var)
+
             if '200' in size:
                 tiprack_200_vars.append(var)
             if '1000' in size:
@@ -252,6 +265,7 @@ def generate_protocol(stock_data: pd.DataFrame, labware_data: pd.DataFrame, oper
         else:
             var = f"labware_{loc}"
             content.append(f"    {var} = protocol.load_labware('{title}', {loc})")
+
         labware_map[loc] = var
 
     # Load instruments
@@ -389,6 +403,35 @@ def generate_protocol(stock_data: pd.DataFrame, labware_data: pd.DataFrame, oper
     with open(save_path, 'w', encoding='utf-8') as f:
         f.write(content_string)
 
+def _build_cli():
+    parser = argparse.ArgumentParser(description="Generate Opentrons protocol from CSVs")
+    parser.add_argument("--stocks", required=True, help="all_stock_solutions_locations.csv")
+    parser.add_argument("--labware", required=True, help="labware information.csv")
+    parser.add_argument("--transfers", required=True, help="transfers.csv")
+    parser.add_argument("--dest", required=True, help="Output .py path")
+    return parser
+
+
+def _run_from_paths(stock_csv: str, labware_csv: str, operations_csv: str, destination: str):
+    stock_data = pd.read_csv(stock_csv)
+    labware_data = pd.read_csv(labware_csv)
+    operations_data = pd.read_csv(operations_csv)
+
+    required_stock_cols = {'stock name','volume(ul)','labware location','well location'}
+    if not required_stock_cols.issubset(set(stock_data.columns)):
+        raise ValueError(f"Stock CSV is missing required columns: {required_stock_cols}")
+
+    required_labware_cols = {'labware_title','location'}
+    if not required_labware_cols.issubset(set(labware_data.columns)):
+        raise ValueError(f"Labware CSV is missing required columns: {required_labware_cols}")
+
+    required_ops_cols = {'receiving labware location','receiving well location','stock labware location 1','stock well location 1','volume 1'}
+    if not required_ops_cols.issubset(set(operations_data.columns)):
+        raise ValueError(f"Transfers CSV is missing required columns: {required_ops_cols}")
+
+    generate_protocol(stock_data.copy(), labware_data.copy(), operations_data.copy(), destination)
+
+
 def main():
     root = tk.Tk()
     root.withdraw()
@@ -404,25 +447,7 @@ def main():
         if not destination:
             messagebox.showerror("Error", "Please choose a destination filename."); return
 
-        stock_data = pd.read_csv(stock_csv)
-        labware_data = pd.read_csv(labware_csv)
-        operations_data = pd.read_csv(operations_csv)
-
-        # Basic header validation
-        required_stock_cols = {'stock name','volume(ul)','labware location','well location'}
-        if not required_stock_cols.issubset(set(stock_data.columns)):
-            messagebox.showerror("Error", f"Stock CSV is missing required columns: {required_stock_cols}"); return
-
-        required_labware_cols = {'labware_title','location'}
-        if not required_labware_cols.issubset(set(labware_data.columns)):
-            messagebox.showerror("Error", f"Labware CSV is missing required columns: {required_labware_cols}"); return
-
-        required_ops_cols = {'receiving labware location','receiving well location','stock labware location 1','stock well location 1','volume 1'}
-        if not required_ops_cols.issubset(set(operations_data.columns)):
-            messagebox.showerror("Error", f"Transfers CSV is missing required columns: {required_ops_cols}"); return
-
-        # Generate protocol
-        generate_protocol(stock_data.copy(), labware_data.copy(), operations_data.copy(), destination)
+        _run_from_paths(stock_csv, labware_csv, operations_csv, destination)
         messagebox.showinfo("Success", "Protocol successfully generated.")
 
     except Exception as e:
@@ -430,5 +455,16 @@ def main():
     finally:
         root.destroy()
 
+
+def cli_main(argv=None):
+    parser = _build_cli()
+    args = parser.parse_args(argv)
+    _run_from_paths(args.stocks, args.labware, args.transfers, args.dest)
+    print(f"Protocol written to: {args.dest}")
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1:
+        cli_main()
+    else:
+        main()
