@@ -1,4 +1,4 @@
-labware_title,labware_location,stock_well_location,solvent,volume(ul),contents,mass contents
+labware_title,labware_location,stock_well_location,solvent,volume(ul),contents,mass contents (mg)
 1dramx35_35_wellplate_3600ul,2,A1,DMF,950,substrate,35.2
 1dramx35_35_wellplate_3600ul,2,B1,DMF,650,LiBF4,39.5
 1dramx35_35_wellplate_3600ul,2,C1,DMF,1010,benzamide,61.2

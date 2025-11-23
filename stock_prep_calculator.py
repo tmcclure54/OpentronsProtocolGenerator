@@ -23,7 +23,7 @@ def calc_mass_contents_mg(concentration, volume_mL, contents_mw):
 
 def stock_prep_main(stock_list_dir, stock_prep_out_dir, labware_info_filedir):
 
-    stock_prep_df = pd.DataFrame(columns=['labware_title','labware_location','stock_well_location','solvent', 'volume(ul)','contents','mass contents'])
+    stock_prep_df = pd.DataFrame(columns=['labware_title','labware_location','stock_well_location','solvent', 'volume(ul)','contents','mass contents (mg)'])
 
     labware_info_df = pd.read_csv(labware_info_filedir)
 
@@ -68,7 +68,7 @@ def stock_prep_main(stock_list_dir, stock_prep_out_dir, labware_info_filedir):
                 'solvent': entry['Solvent'],
                 'volume(ul)': volume_uL,
                 'contents': contents,
-                'mass contents': stock_mass
+                'mass contents (mg)': stock_mass
             }
     print()
     stock_prep_df.to_csv(stock_prep_out_dir + '/stock_prep_masses.csv', index=False)
