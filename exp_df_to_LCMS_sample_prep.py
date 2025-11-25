@@ -151,8 +151,8 @@ def populate_dilution_solvent(transfers_df,
     to transfers_df, using precomputed vial assignments (no splitting across vials).
     """
     # Must match the patterns used in calculate_solvent_needs
-    MeCN_receiving_labware_ops = [(4, 980), (5, 980), (2, 200)]
-    Water_receiving_labware_ops = [(2, 250)]
+    MeCN_receiving_labware_ops = [(4, 945), (5, 945), (2, 440)]
+    Water_receiving_labware_ops = [(2, 500)]
 
     mecn_assignments = solvent_op_assignments['MeCN']
     water_assignments = solvent_op_assignments['Water']
@@ -219,9 +219,9 @@ def populate_reaction_aliquot(transfers_df,
 
     # Define the per-well pattern: (recv_slot, stock_slot, volume)
     aliquot_ops = [
-        (4, 1, 20),   # labware 1 -> 4
-        (5, 4, 20),   # labware 4 -> 5
-        (2, 5, 50),   # labware 5 -> 2
+        (4, 1, 55),   # labware 1 -> 4
+        (5, 4, 55),   # labware 4 -> 5
+        (2, 5, 65),   # labware 5 -> 2
     ]
 
     # Determine starting priority
