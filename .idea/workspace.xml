@@ -4,7 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="17c2749c-6179-45f3-993e-f2f459497d2f" name="Changes" comment="Added Opt1_Sobol_Reaction_Setup folders/files" />
+    <list default="true" id="17c2749c-6179-45f3-993e-f2f459497d2f" name="Changes" comment="Changed default transfer volumes for LCMS sample prep&#10;new theoretical 100% yield = 9.08E-6 M">
+      <change afterPath="$PROJECT_DIR$/CustomLabwareLibrary/3dram_24_wellplate_11000ul.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/examples/LCMS_sample_prep/info.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/examples/LCMS_sample_prep/labware information.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/OpentronsProtocolGenerator_V1.1.py" beforeDir="false" afterPath="$PROJECT_DIR$/OpentronsProtocolGenerator_V1.1.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/examples/LCMS_sample_prep/experiment_df.csv" beforeDir="false" afterPath="$PROJECT_DIR$/examples/LCMS_sample_prep/experiment_df.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/examples/LCMS_sample_prep/labware information_allStdVials.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/examples/LCMS_sample_prep/output/LCMS_Prep_stock_solutions.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/examples/LCMS_sample_prep/output/transfers_lcms_sample_prep.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/exp_df_to_LCMS_sample_prep.py" beforeDir="false" afterPath="$PROJECT_DIR$/exp_df_to_LCMS_sample_prep.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -47,16 +58,18 @@
     "Python.GeneratedProtocol.executor": "Run",
     "Python.OpenTronsProtocolGenerator_Fixed-3.executor": "Run",
     "Python.OpentronsProtocolGenerator.executor": "Debug",
+    "Python.OpentronsProtocolGenerator_V1.1.executor": "Debug",
     "Python.OpentronsProtocolGenerator_V1.executor": "Run",
     "Python.OpentronsProtocolGenerator_V2.executor": "Run",
     "Python.OpentronsProtocolGenerator_fixed.executor": "Debug",
     "Python.OpentronsProtocolGenerator_fixed2.executor": "Run",
     "Python.OpentronsProtocolGenerator_with_priority_p1000_mix.executor": "Run",
     "Python.Visualizer.executor": "Run",
+    "Python.exp_df_to_LCMS_sample_prep.executor": "Run",
     "Python.test.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "Feature__Improved__BayesToOpentrons",
-    "last_opened_file_path": "C:/Users/mcfee/Documents/GitHub/OpentronsProtocolGenerator/UseCases/DepthTesting_4dram",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/mcfee/Documents/GitHub/OpentronsProtocolGenerator/CustomLabwareLibrary",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -67,11 +80,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\CustomLabwareLibrary" />
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\examples\wellplate_depth_test" />
+      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\examples\LCMS_sample_prep" />
       <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\DepthTesting_4dram" />
       <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\TJM-HTE-225" />
-      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\Bayes_to_Opentrons\V2" />
-      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\Opt1_Sobol_Round_1" />
-      <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\UseCases\HTE_Reaction_SamplePrep" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\mcfee\Documents\GitHub\OpentronsProtocolGenerator\junk" />
@@ -126,6 +139,7 @@
       <workItem from="1763497134831" duration="11000" />
       <workItem from="1763507658384" duration="5164000" />
       <workItem from="1763667220390" duration="2627000" />
+      <workItem from="1764017466638" duration="14972000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -223,7 +237,15 @@
       <option name="project" value="LOCAL" />
       <updated>1763421747904</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Changed default transfer volumes for LCMS sample prep&#10;new theoretical 100% yield = 9.08E-6 M">
+      <option name="closed" value="true" />
+      <created>1764030355102</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1764030355102</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -238,7 +260,8 @@
     <MESSAGE value="Added Visualizer&#10;Added Bayesian_to_Protocol_Bridge" />
     <MESSAGE value="New cal Curve sample prep (standard vials)" />
     <MESSAGE value="Added Opt1_Sobol_Reaction_Setup folders/files" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added Opt1_Sobol_Reaction_Setup folders/files" />
+    <MESSAGE value="Changed default transfer volumes for LCMS sample prep&#10;new theoretical 100% yield = 9.08E-6 M" />
+    <option name="LAST_COMMIT_MESSAGE" value="Changed default transfer volumes for LCMS sample prep&#10;new theoretical 100% yield = 9.08E-6 M" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -253,20 +276,37 @@
           <line>38</line>
           <option name="timeStamp" value="13" />
         </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/exp_df_to_LCMS_sample_prep.py</url>
+          <line>374</line>
+          <option name="timeStamp" value="24" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/OpentronsProtocolGenerator_V1.1.py</url>
+          <line>350</line>
+          <option name="timeStamp" value="25" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/OpentronsProtocolGenerator_V1.1.py</url>
+          <line>72</line>
+          <option name="timeStamp" value="26" />
+        </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$test.coverage" NAME="test Coverage Results" MODIFIED="1759447989369" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$exp_df_to_LCMS_sample_prep.coverage" NAME="exp_df_to_LCMS_sample_prep Coverage Results" MODIFIED="1764056137130" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_V2.coverage" NAME="OpentronsProtocolGenerator_V2 Coverage Results" MODIFIED="1759452364730" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator.coverage" NAME="OpentronsProtocolGenerator Coverage Results" MODIFIED="1761602056158" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_V1.coverage" NAME="OpentronsProtocolGenerator_V1 Coverage Results" MODIFIED="1763669109872" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$GeneratedProtocol.coverage" NAME="GeneratedProtocol Coverage Results" MODIFIED="1759519405500" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_fixed2.coverage" NAME="OpentronsProtocolGenerator_fixed2 Coverage Results" MODIFIED="1761606037613" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_fixed.coverage" NAME="OpentronsProtocolGenerator_fixed Coverage Results" MODIFIED="1761605674915" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$Visualizer.coverage" NAME="Visualizer Coverage Results" MODIFIED="1763420439121" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/ValidationSoftware" />
     <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$Bayes_to_Opentrons_bridge.coverage" NAME="Bayes_to_Opentrons_bridge Coverage Results" MODIFIED="1763421590506" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/UseCases/Bayes_to_Opentrons" />
     <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpenTronsProtocolGenerator_Fixed_3.coverage" NAME="OpenTronsProtocolGenerator_Fixed-3 Coverage Results" MODIFIED="1761608486176" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_V1_1.coverage" NAME="OpentronsProtocolGenerator_V1.1 Coverage Results" MODIFIED="1764099976382" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator.coverage" NAME="OpentronsProtocolGenerator Coverage Results" MODIFIED="1761602056158" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_V1.coverage" NAME="OpentronsProtocolGenerator_V1 Coverage Results" MODIFIED="1763669109872" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_fixed2.coverage" NAME="OpentronsProtocolGenerator_fixed2 Coverage Results" MODIFIED="1761606037613" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_fixed.coverage" NAME="OpentronsProtocolGenerator_fixed Coverage Results" MODIFIED="1761605674915" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$Visualizer.coverage" NAME="Visualizer Coverage Results" MODIFIED="1764033179690" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/OpentronsProtocolGenerator$OpentronsProtocolGenerator_with_priority_p1000_mix.coverage" NAME="OpentronsProtocolGenerator_with_priority_p1000_mix Coverage Results" MODIFIED="1761869552447" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

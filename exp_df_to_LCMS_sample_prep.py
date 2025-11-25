@@ -2,6 +2,41 @@ from tkinter import filedialog
 import pandas as pd
 import math
 import os
+
+
+"""
+Assuming a starting concentration of [substrate] = 0.05 M,
+this protocol dilutes to a final concentration of [substrate] = 9.08E-6 M (9.08 uM).
+
+The dilution factors are:
+55 uL Reaction -> 1000 mL (dilution 1)
+55 uL dilution 1 -> 1000 mL (dilution 2)
+65 uL dilution 2 -> 1000 mL (LCMS Sample)
+
+The script takes inputs of:
+1) experiment_df.csv (where 'Run DC' = True for all wells to analyze).
+2) labware information.csv (a single default file with the following mapping:
+    labware_title,type,location
+    20mlscintvials_12_wellplate_20000ul,labware,8
+    opentrons_96_filtertiprack_200ul,labware,10
+    ecmcustom_40_wellplate_881.3ul,labware,1
+    avantorhplcvial_40_wellplate_1500ul,labware,5
+    avantorhplcvial_40_wellplate_1500ul,labware,4
+    opentrons_flex_96_filtertiprack_1000ul,labware,11
+    avantorhplcvial_40_wellplate_1500ul,labware,2
+
+3) well_plate_mapping.csv (default mapping for HTE Echem well plate, where well 1 = A1, Well 2 = B1, ... Well 40 = E8)
+
+The outputs are:
+1) LCMS_Prep_stock_solutions.csv (used for 'stock_solutions.csv' for Opentrons_protocol_Generator)
+2) 'transfers_lcms_sample_prep.csv' (used for 'transfers.csv' for Opentrons_Protocol_Generator)
+
+NOTE: Opentrons_Protocol_Generator also needs labware information.csv as an input.
+
+"""
+
+
+
 def find_all_active_wells(exp_df):
 
     # rows where RUN DC is True
@@ -33,14 +68,14 @@ def create_blank_transfers_df():
 
 def calculate_solvent_needs(active_well_numbers_list,
                             capacity_ul=13500,
-                            dead_volume_ul=650,
+                            dead_volume_ul=1250,
                             mecn_slot=8,
                             water_slot=8):
     number_of_active_wells = len(active_well_numbers_list)
 
     # Must match the dilution patterns you use in populate_dilution_solvent
-    mecn_pattern = [980, 980, 200]   # per well
-    water_pattern = [250]           # per well
+    mecn_pattern = [945, 945, 440]   # per well
+    water_pattern = [500]           # per well
 
     mecn_op_volumes = mecn_pattern * number_of_active_wells
     water_op_volumes = water_pattern * number_of_active_wells

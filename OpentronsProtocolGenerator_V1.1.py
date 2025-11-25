@@ -47,6 +47,12 @@ def lookup_id(operation, labware_data):
         ID = 1.0
     elif labware_name == 'ecmcustom_40_wellplate_881.3ul':
         ID = 0.6
+    elif labware_name == '20mlscintvials_12_wellplate_20000ul':
+        ID = 2.47
+    elif labware_name == '1dramx35_35_wellplate_3600ul':
+        ID = 1.27
+    elif labware_name == '3dram_24_wellplate_11000ul':
+        ID = 1.64
     else:
         ID = 3.0
     return ID
@@ -62,7 +68,7 @@ def _calc_height_and_update(stocks_df: pd.DataFrame, idx, transfer_ul, default_z
     pre_h_cm = (pre_vol_ul / 1000.0) / area
     dh_cm = transfer_ml / area
     post_h_cm = max(0.0, pre_h_cm - dh_cm)
-    z_mm = max(1.0, round(post_h_cm * 10.0 - 5.0, 1))  # 5 mm below predicted surface; clamp to >=1 mm
+    z_mm = max(1.0, round(post_h_cm * 10.0 - 8.0, 1))  # 5 mm below predicted surface; clamp to >=1 mm
     stocks_df.loc[idx, 'volume(ul)'] = max(0.0, pre_vol_ul - float(transfer_ul))
     return z_mm
 
