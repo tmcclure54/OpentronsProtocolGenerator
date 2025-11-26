@@ -1,3 +1,4 @@
+import shutil
 import sys
 from pathlib import Path
 import tkinter as tk
@@ -22,6 +23,73 @@ def _browse_dir(entry: tk.Entry, title: str) -> None:
     if path:
         entry.delete(0, tk.END)
         entry.insert(0, path)
+
+
+def _organize_outputs(
+    outputs: dict[str, Path],
+    dest_folder: Path,
+    *,
+    generate_protocol: bool,
+    generate_stock_prep: bool,
+    lcms_phase1: bool,
+    lcms_phase2: bool,
+    generate_lcms_protocol: bool,
+    labware_catalog: Path | None,
+    lcms_labware: Path | None,
+    include_reaction_setup: bool = True,
+) -> dict[str, Path]:
+    """Copy outputs into organized subfolders.
+
+    Missing optional artifacts are ignored so the organizer can run even when
+    specific checkboxes are unchecked.
+    """
+
+    arranged: dict[str, Path] = {}
+
+    def copy_output(src: Path | None, dest: Path, key: str) -> None:
+        if src is None or not src.exists():
+            return
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        arranged[key] = dest
+
+    if include_reaction_setup:
+        reaction_dir = dest_folder / "Reaction Setup"
+        copy_output(outputs.get("protocol") if generate_protocol else None, reaction_dir / outputs.get("protocol", Path("protocol.py")).name, "protocol")
+        copy_output(outputs.get("transfers"), reaction_dir / "transfers.csv", "transfers")
+        copy_output(outputs.get("stocks"), reaction_dir / "all_stock_locations.csv", "stocks")
+
+        labware_source = labware_catalog if labware_catalog and labware_catalog.exists() else outputs.get("labware")
+        copy_output(labware_source, reaction_dir / "labware information.csv", "labware")
+
+        if generate_stock_prep:
+            copy_output(outputs.get("stock_prep"), reaction_dir / "stock_prep" / "stock_prep_masses.csv", "stock_prep")
+
+    if lcms_phase1:
+        phase1_dir = dest_folder / "LCMS_DilutionVialsPrep"
+        copy_output(outputs.get("phase1_stock"), phase1_dir / outputs.get("phase1_stock", Path("phase1.csv")).name, "phase1_stock")
+        copy_output(outputs.get("phase1_transfers"), phase1_dir / outputs.get("phase1_transfers", Path("phase1_transfers.csv")).name, "phase1_transfers")
+        if generate_lcms_protocol:
+            copy_output(outputs.get("phase1_protocol"), phase1_dir / outputs.get("phase1_protocol", Path("phase1_protocol.py")).name, "phase1_protocol")
+        copy_output(lcms_labware, phase1_dir / "labware_information_LCMS_prep.csv", "lcms_labware_phase1")
+
+    if lcms_phase2:
+        phase2_dir = dest_folder / "LCMS_ReactionDilutions"
+        copy_output(outputs.get("phase2_stock"), phase2_dir / outputs.get("phase2_stock", Path("phase2.csv")).name, "phase2_stock")
+        copy_output(outputs.get("phase2_transfers"), phase2_dir / outputs.get("phase2_transfers", Path("phase2_transfers.csv")).name, "phase2_transfers")
+        if generate_lcms_protocol:
+            copy_output(outputs.get("phase2_protocol"), phase2_dir / outputs.get("phase2_protocol", Path("phase2_protocol.py")).name, "phase2_protocol")
+        if "combined_stock" in outputs or "combined_transfers" in outputs:
+            copy_output(outputs.get("combined_stock"), phase2_dir / outputs.get("combined_stock", Path("combined_stock.csv")).name, "combined_stock")
+            copy_output(outputs.get("combined_transfers"), phase2_dir / outputs.get("combined_transfers", Path("combined_transfers.csv")).name, "combined_transfers")
+            if generate_lcms_protocol:
+                copy_output(outputs.get("combined_protocol"), phase2_dir / outputs.get("combined_protocol", Path("combined_protocol.py")).name, "combined_protocol")
+        copy_output(lcms_labware, phase2_dir / "labware_information_LCMS_prep.csv", "lcms_labware_phase2")
+
+    for key, path in outputs.items():
+        arranged.setdefault(key, path)
+
+    return arranged
 
 
 def launch_gui():
@@ -110,13 +178,15 @@ def launch_gui():
             lcms_mode = "both" if phase1 and phase2 else "phase1" if phase1 else "phase2"
 
             reaction_name = reaction_name_entry.get().strip()
+            dest_folder = Path(dest_entry.get())
+            catalog_path = Path(catalog_entry.get())
 
             outputs = run_full_pipeline(
                 bayes_csv=Path(bayes_entry.get()),
                 all_possible_stocks_csv=Path(all_stocks_entry.get()),
                 well_plate_mapping_csv=Path(map_entry.get()),
-                stock_labware_catalog_csv=Path(catalog_entry.get()),
-                dest_folder=Path(dest_entry.get()),
+                stock_labware_catalog_csv=catalog_path,
+                dest_folder=dest_folder,
                 total_volume_ul=bridge_defaults("total"),
                 substrate_m=bridge_defaults("substrate"),
                 salt_m=bridge_defaults("salt"),
@@ -139,6 +209,18 @@ def launch_gui():
                     reaction_name=reaction_name,
                 )
                 outputs.update(lcms_outputs)
+
+            outputs = _organize_outputs(
+                outputs,
+                dest_folder,
+                generate_protocol=protocol_var.get(),
+                generate_stock_prep=stock_prep_var.get(),
+                lcms_phase1=phase1,
+                lcms_phase2=phase2,
+                generate_lcms_protocol=generate_lcms_protocol,
+                labware_catalog=catalog_path,
+                lcms_labware=labware_info_path,
+            )
 
             msg_lines = ["Pipeline complete:"]
             for name, path in outputs.items():
@@ -206,6 +288,19 @@ def launch_gui():
                 generate_protocol=generate_protocol,
                 labware_info=labware_info,
                 reaction_name=reaction_name,
+            )
+
+            outputs = _organize_outputs(
+                outputs,
+                out_dir,
+                generate_protocol=generate_protocol,
+                generate_stock_prep=False,
+                lcms_phase1=phase1,
+                lcms_phase2=phase2,
+                generate_lcms_protocol=generate_protocol,
+                labware_catalog=None,
+                lcms_labware=labware_info,
+                include_reaction_setup=False,
             )
 
             msg_lines = ["LCMS sample prep complete:"]
