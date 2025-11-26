@@ -58,7 +58,7 @@ Each legacy script now also supports CLI flags; if you run them without argument
 Generate dilution-solvent (phase 1) and reaction-aliquot (phase 2) transfer files for LCMS sample prep:
 
 ```bash
-python exp_df_to_LCMS_sample_prep.py --exp-df <experiment_df.csv> --well-map <well_plate_mapping.csv> --out-dir ./outputs --mode <phase1|phase2|both>
+python exp_df_to_LCMS_sample_prep.py --bayes-csv <bayes_optimizer.csv> --well-map <well_plate_mapping.csv> --out-dir ./outputs --mode <phase1|phase2|both>
 ```
 
 Outputs by mode:
