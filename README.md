@@ -46,6 +46,8 @@ Outputs land in `./outputs` by default:
 Run a single GUI that collects inputs once and kicks off the full pipeline or individual stages:
 
 ```bash
+python launch_gui.py
+# or
 python -m opentrons_protocol_generator.gui_launcher
 ```
 
