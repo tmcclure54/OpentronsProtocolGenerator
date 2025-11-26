@@ -51,3 +51,18 @@ python -m opentrons_protocol_generator.gui_launcher
 
 ### Legacy GUIs
 Each legacy script now also supports CLI flags; if you run them without arguments they fall back to the original Tk dialogs.
+
+### LCMS sample prep (phase-specific outputs)
+Generate dilution-solvent (phase 1) and reaction-aliquot (phase 2) transfer files for LCMS sample prep:
+
+```bash
+python exp_df_to_LCMS_sample_prep.py --exp-df <experiment_df.csv> --well-map <well_plate_mapping.csv> --out-dir ./outputs --mode <phase1|phase2|both>
+```
+
+Outputs by mode:
+
+* `phase1`: `transfers_lcms_phase1.csv` and `LCMS_Prep_stock_solutions_phase1.csv` (solvent vials in slot 8 feeding receiving labware in slots 2, 4, and 5).
+* `phase2`: `transfers_lcms_phase2.csv` and `LCMS_Prep_stock_solutions_phase2.csv` (reaction wells in slot 1 feeding receiving labware in slots 2, 4, and 5).
+* `both`: also emits combined `transfers_lcms_sample_prep.csv` and `LCMS_Prep_stock_solutions.csv` for backward compatibility with `OpentronsProtocolGenerator_V1.1.py`.
+
+Phase-specific transfer + stock files can be loaded independently into `OpentronsProtocolGenerator_V1.1.py` so each phase can run on its own deck layout.
