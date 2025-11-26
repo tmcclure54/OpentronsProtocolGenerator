@@ -485,20 +485,27 @@ def main_loop(bayes_df, well_mapping):
 
 
 
-def _generate_protocols_for_outputs(outputs: dict[str, Path], labware_info: Path) -> dict[str, Path]:
+def _generate_protocols_for_outputs(
+    outputs: dict[str, Path], labware_info: Path, reaction_name: str | None
+) -> dict[str, Path]:
     """Generate Opentrons protocol files for any stock/transfer pairs in outputs."""
 
     protocol_outputs: dict[str, Path] = {}
 
     proto_targets = [
-        ("phase1", "phase1_stock", "phase1_transfers"),
-        ("phase2", "phase2_stock", "phase2_transfers"),
-        ("combined", "combined_stock", "combined_transfers"),
+        ("phase1", "phase1_stock", "phase1_transfers", "DilutionVialsPrep"),
+        ("phase2", "phase2_stock", "phase2_transfers", "ReactionDilutionPrep"),
+        ("combined", "combined_stock", "combined_transfers", "opentrons_protocol_combined.py"),
     ]
 
-    for prefix, stock_key, transfer_key in proto_targets:
+    for prefix, stock_key, transfer_key, filename in proto_targets:
         if stock_key in outputs and transfer_key in outputs:
-            dest = outputs[transfer_key].with_name(f"opentrons_protocol_{prefix}.py")
+            if filename.endswith(".py"):
+                dest = outputs[transfer_key].with_name(filename)
+            else:
+                dest = outputs[transfer_key].with_name(
+                    pipeline.format_protocol_filename(filename, reaction_name)
+                )
             pipeline.run_protocol_stage(outputs[stock_key], labware_info, outputs[transfer_key], dest)
             protocol_outputs[f"{prefix}_protocol"] = dest
 
@@ -513,6 +520,7 @@ def write_phase_outputs(
     mode: str = "both",
     generate_protocol: bool = False,
     labware_info: Path | None = None,
+    reaction_name: str | None = None,
 ):
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs = {}
@@ -580,7 +588,7 @@ def write_phase_outputs(
         if not labware_info.exists():
             raise FileNotFoundError(f"labware_info not found: {labware_info}")
 
-        outputs.update(_generate_protocols_for_outputs(outputs, labware_info))
+        outputs.update(_generate_protocols_for_outputs(outputs, labware_info, reaction_name))
 
     return outputs
 
@@ -607,6 +615,7 @@ def _cli_parser():
         ),
     )
     parser.add_argument("--out-dir", type=Path, required=True, help="Destination folder for CSV outputs")
+    parser.add_argument("--reaction-name", type=str, help="Optional prefix for generated protocol filenames")
     return parser
 
 
@@ -637,6 +646,7 @@ def main(argv=None):
             mode=args.mode,
             generate_protocol=args.generate_protocol,
             labware_info=args.labware_info,
+            reaction_name=args.reaction_name,
         )
 
     for label, path in outputs.items():

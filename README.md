@@ -13,14 +13,14 @@ python -m opentrons_protocol_generator.pipeline full \
   --all-stocks <all_possible_stocks.csv> \
   --well-map <well_plate_mapping.csv> \
   --stock-catalog <stock_labware_catalog.csv> \
-  --dest ./outputs --stock-prep
+  --dest ./outputs --stock-prep [--reaction-name <prefix>]
 ```
 
 Outputs land in `./outputs` by default:
 - `all_stock_solutions_locations.csv`
 - `labware information.csv`
 - `transfers.csv`
-- `opentrons_protocol.py` (if protocol generation enabled)
+- `<reaction-name_>Reaction_Setup_OTProtocol.py` (if protocol generation enabled)
 - `stock_prep/stock_prep_masses.csv` (if `--stock-prep`)
 
 ### Run individual tools (CLI)
@@ -31,7 +31,7 @@ Outputs land in `./outputs` by default:
   ```
 * Protocol generator only:
   ```bash
-  python OpentronsProtocolGenerator_V1.1.py --stocks ./outputs/all_stock_solutions_locations.csv --labware ./outputs/labware\ information.csv --transfers ./outputs/transfers.csv --dest ./outputs/opentrons_protocol.py
+  python OpentronsProtocolGenerator_V1.1.py --stocks ./outputs/all_stock_solutions_locations.csv --labware ./outputs/labware\ information.csv --transfers ./outputs/transfers.csv --dest ./outputs/Reaction_Setup_OTProtocol.py
   ```
 * Stock prep masses only:
   ```bash
@@ -64,10 +64,10 @@ python Bayes_to_LCMS_sample_prep.py --bayes-csv <bayes_optimizer.csv> --well-map
 To automatically build Opentrons protocol files for each stock/transfer pair, include labware metadata and set the flag:
 
 ```bash
-python Bayes_to_LCMS_sample_prep.py --bayes-csv <bayes_optimizer.csv> --well-map <well_plate_mapping.csv> --labware-info <labware_information.csv> --generate-protocol --out-dir ./outputs
+python Bayes_to_LCMS_sample_prep.py --bayes-csv <bayes_optimizer.csv> --well-map <well_plate_mapping.csv> --labware-info <labware_information.csv> --generate-protocol --out-dir ./outputs [--reaction-name <prefix>]
 ```
 
-Protocol generation will emit `opentrons_protocol_phase1.py`, `opentrons_protocol_phase2.py`, and/or `opentrons_protocol_combined.py` alongside the CSV files, depending on the `--mode` selected.
+Protocol generation will emit `<reaction-name_>DilutionVialsPrep_OTProtocol.py`, `<reaction-name_>ReactionDilutionPrep_OTProtocol.py`, and/or `opentrons_protocol_combined.py` alongside the CSV files, depending on the `--mode` selected.
 
 Outputs by mode:
 

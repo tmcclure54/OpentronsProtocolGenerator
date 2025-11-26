@@ -15,6 +15,11 @@ import Bayes_to_Opentrons_Bridge_V2 as bridge  # noqa: E402
 import stock_prep_calculator as stock_prep  # noqa: E402
 
 
+def format_protocol_filename(base_name: str, reaction_name: str | None = None) -> str:
+    prefix = f"{reaction_name.strip()}_" if reaction_name and reaction_name.strip() else ""
+    return f"{prefix}{base_name}_OTProtocol.py"
+
+
 def _load_protocol_module():
     proto_path = ROOT / "OpentronsProtocolGenerator_V1.1.py"
     spec = importlib.util.spec_from_file_location("opentrons_protocol_generator_v1_1", proto_path)
@@ -91,6 +96,7 @@ def run_full_pipeline(
     receiving_labware_title: str,
     generate_protocol: bool,
     generate_stock_prep: bool,
+    reaction_name: str | None = None,
 ) -> Dict[str, Path]:
     dest_folder.mkdir(parents=True, exist_ok=True)
     bridge_outputs = run_bridge_stage(
@@ -108,7 +114,7 @@ def run_full_pipeline(
     )
 
     if generate_protocol:
-        proto_out = dest_folder / "opentrons_protocol.py"
+        proto_out = dest_folder / format_protocol_filename("Reaction_Setup", reaction_name)
         run_protocol_stage(
             bridge_outputs["stocks"],
             bridge_outputs["labware"],
@@ -165,6 +171,7 @@ def build_parser() -> argparse.ArgumentParser:
     _common_bridge_args(p_full)
     p_full.add_argument("--no-protocol", action="store_true", help="Skip protocol generation")
     p_full.add_argument("--stock-prep", action="store_true", help="Also emit stock prep masses")
+    p_full.add_argument("--reaction-name", type=str, help="Optional prefix for generated protocol filenames")
 
     return parser
 
@@ -213,6 +220,7 @@ def main(argv: Optional[Iterable[str]] = None) -> None:
             receiving_labware_title=args.receiving_labware,
             generate_protocol=not args.no_protocol,
             generate_stock_prep=args.stock_prep,
+            reaction_name=args.reaction_name,
         )
         for name, path in outputs.items():
             print(f"{name}: {path}")
