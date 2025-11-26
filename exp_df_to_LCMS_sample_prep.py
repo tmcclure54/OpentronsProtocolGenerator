@@ -1,7 +1,8 @@
+import argparse
+from pathlib import Path
 from tkinter import filedialog
 import pandas as pd
-import math
-import os
+import sys
 
 
 """
@@ -28,8 +29,15 @@ The script takes inputs of:
 3) well_plate_mapping.csv (default mapping for HTE Echem well plate, where well 1 = A1, Well 2 = B1, ... Well 40 = E8)
 
 The outputs are:
-1) LCMS_Prep_stock_solutions.csv (used for 'stock_solutions.csv' for Opentrons_protocol_Generator)
-2) 'transfers_lcms_sample_prep.csv' (used for 'transfers.csv' for Opentrons_Protocol_Generator)
+* Phase 1 (dilution solvent only, loads labware slots 2, 4, 5 as receivers and 8 for solvent stocks):
+    - LCMS_Prep_stock_solutions_phase1.csv (solvent vials only)
+    - transfers_lcms_phase1.csv (dilution solvent operations only)
+* Phase 2 (reaction aliquots, loads labware slots 1, 2, 4, 5):
+    - LCMS_Prep_stock_solutions_phase2.csv (reaction wells only)
+    - transfers_lcms_phase2.csv (reaction transfers only)
+* Both phases (legacy combined outputs for compatibility with OpentronsProtocolGenerator_V1.1.py):
+    - LCMS_Prep_stock_solutions.csv (solvent + reaction wells)
+    - transfers_lcms_sample_prep.csv (solvent + reaction operations)
 
 NOTE: Opentrons_Protocol_Generator also needs labware information.csv as an input.
 
@@ -48,6 +56,16 @@ def find_all_active_wells(exp_df):
     active_well_numbers_list = exp_df_run_dc['Well Number'].astype(int).tolist()
 
     return active_well_numbers_list
+
+
+def get_active_well_locations(exp_df, well_mapping):
+    """Return (well_numbers, well_locations) for wells with Run DC == True."""
+    active_well_numbers_list = find_all_active_wells(exp_df)
+
+    active_locations_df = well_mapping[well_mapping['well_number'].isin(active_well_numbers_list)].copy()
+    active_well_locations_list = active_locations_df['well_location'].astype(str).str.strip().tolist()
+
+    return active_well_numbers_list, active_well_locations_list
 
 def create_blank_transfers_df():
     blank_transfers_df = pd.DataFrame(columns=[
@@ -288,21 +306,8 @@ def populate_reaction_aliquot(transfers_df,
 
     return transfers_df
 
-def build_stock_solutions_df(solvent_stock_dict,
-                              active_well_numbers_list,
-                              active_well_locations_list,
-                              reaction_labware_slot=1,
-                              reaction_well_volume_ul=500):
-    """
-    Build a 'stock solutions' style DataFrame with columns:
-    ['stock name', 'volume(ul)', 'labware location', 'well location'].
 
-    Includes:
-      - One row per MeCN vial
-      - One row per H2O vial
-      - One row per active reaction well (well_n)
-    """
-
+def build_solvent_stock_df(solvent_stock_dict):
     rows = []
 
     # MeCN vials
@@ -323,45 +328,120 @@ def build_stock_solutions_df(solvent_stock_dict,
             'well location': vial['well']
         })
 
-    # Reaction wells: only for active wells
+    return pd.DataFrame(
+        rows,
+        columns=['stock name', 'volume(ul)', 'labware location', 'well location']
+    )
+
+
+def build_reaction_stock_df(active_well_numbers_list,
+                            active_well_locations_list,
+                            reaction_labware_slot=1,
+                            reaction_well_volume_ul=500):
+    rows = []
+
     for well_num, well_loc in zip(active_well_numbers_list, active_well_locations_list):
         rows.append({
             'stock name': f"well_{well_num}",
-            'volume(ul)': reaction_well_volume_ul,      # adjust if needed
-            'labware location': reaction_labware_slot,  # usually 1
+            'volume(ul)': reaction_well_volume_ul,
+            'labware location': reaction_labware_slot,
             'well location': well_loc
         })
 
-    stock_df = pd.DataFrame(
+    return pd.DataFrame(
         rows,
         columns=['stock name', 'volume(ul)', 'labware location', 'well location']
+    )
+
+
+def build_stock_solutions_df(solvent_stock_dict,
+                              active_well_numbers_list,
+                              active_well_locations_list,
+                              reaction_labware_slot=1,
+                              reaction_well_volume_ul=500):
+    """
+    Build a 'stock solutions' style DataFrame with columns:
+    ['stock name', 'volume(ul)', 'labware location', 'well location'].
+
+    Includes:
+      - One row per MeCN vial
+      - One row per H2O vial
+      - One row per active reaction well (well_n)
+    """
+
+    stock_df = pd.concat(
+        [
+            build_solvent_stock_df(solvent_stock_dict),
+            build_reaction_stock_df(
+                active_well_numbers_list,
+                active_well_locations_list,
+                reaction_labware_slot=reaction_labware_slot,
+                reaction_well_volume_ul=reaction_well_volume_ul,
+            ),
+        ],
+        ignore_index=True,
     )
     return stock_df
 
 
-def main_loop(exp_df, well_mapping):
-    active_well_numbers_list = find_all_active_wells(exp_df)
-
-    active_locations_df = well_mapping[well_mapping['well_number'].isin(active_well_numbers_list)].copy()
-    active_well_locations_list = active_locations_df['well_location'].astype(str).str.strip().tolist()
-
+def build_phase1_transfers(exp_df, well_mapping):
+    """Build dilution-solvent-only transfers and solvent stock data."""
+    active_well_numbers_list, active_well_locations_list = get_active_well_locations(exp_df, well_mapping)
     solvent_stock_dict, solvent_op_assignments = calculate_solvent_needs(active_well_numbers_list)
 
     transfers_df = create_blank_transfers_df()
-
-    # 1) dilution solvent operations
     transfers_df = populate_dilution_solvent(
         transfers_df,
         active_well_numbers_list,
         active_well_locations_list,
-        solvent_op_assignments
+        solvent_op_assignments,
     )
 
-    # 2) reaction aliquot operations
+    solvent_stock_df = build_solvent_stock_df(solvent_stock_dict)
+
+    return transfers_df, solvent_stock_df, active_well_numbers_list, active_well_locations_list, solvent_stock_dict
+
+
+def build_phase2_transfers(exp_df,
+                           well_mapping,
+                           *,
+                           active_well_numbers_list=None,
+                           active_well_locations_list=None,
+                           starting_transfers_df=None,
+                           reaction_labware_slot=1,
+                           reaction_well_volume_ul=500):
+    """Build reaction-aliquot-only transfers and reaction stock data."""
+    if active_well_numbers_list is None or active_well_locations_list is None:
+        active_well_numbers_list, active_well_locations_list = get_active_well_locations(exp_df, well_mapping)
+
+    transfers_df = starting_transfers_df.copy() if starting_transfers_df is not None else create_blank_transfers_df()
     transfers_df = populate_reaction_aliquot(
         transfers_df,
         active_well_numbers_list,
-        active_well_locations_list
+        active_well_locations_list,
+    )
+
+    reaction_stock_df = build_reaction_stock_df(
+        active_well_numbers_list,
+        active_well_locations_list,
+        reaction_labware_slot=reaction_labware_slot,
+        reaction_well_volume_ul=reaction_well_volume_ul,
+    )
+
+    return transfers_df, reaction_stock_df, active_well_numbers_list, active_well_locations_list
+
+
+
+def main_loop(exp_df, well_mapping):
+    phase1_transfers, _, active_well_numbers_list, active_well_locations_list, solvent_stock_dict = build_phase1_transfers(exp_df, well_mapping)
+    combined_transfers, _, _, _ = build_phase2_transfers(
+        exp_df,
+        well_mapping,
+        active_well_numbers_list=active_well_numbers_list,
+        active_well_locations_list=active_well_locations_list,
+        starting_transfers_df=phase1_transfers,
+        reaction_labware_slot=1,
+        reaction_well_volume_ul=500,
     )
 
     stock_df = build_stock_solutions_df(
@@ -372,36 +452,119 @@ def main_loop(exp_df, well_mapping):
         reaction_well_volume_ul=500  # or whatever you prefer
     )
 
-    return transfers_df, stock_df
+    return combined_transfers, stock_df
 
 
 
+
+
+def write_phase_outputs(exp_df, well_mapping, out_dir: Path, mode: str = "both"):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    outputs = {}
+
+    phase1_data = None
+    phase2_data = None
+
+    if mode in {"phase1", "both"}:
+        phase1_transfers, phase1_stock_df, active_nums, active_locs, solvent_stock_dict = build_phase1_transfers(
+            exp_df,
+            well_mapping,
+        )
+        phase1_transfer_path = out_dir / "transfers_lcms_phase1.csv"
+        phase1_stock_path = out_dir / "LCMS_Prep_stock_solutions_phase1.csv"
+        phase1_transfers.to_csv(phase1_transfer_path, index=False)
+        phase1_stock_df.to_csv(phase1_stock_path, index=False)
+        outputs["phase1_transfers"] = phase1_transfer_path
+        outputs["phase1_stock"] = phase1_stock_path
+        phase1_data = (phase1_transfers, active_nums, active_locs, solvent_stock_dict)
+
+    if mode in {"phase2", "both"}:
+        active_nums = phase1_data[1] if phase1_data else None
+        active_locs = phase1_data[2] if phase1_data else None
+        phase2_transfers, phase2_stock_df, active_nums, active_locs = build_phase2_transfers(
+            exp_df,
+            well_mapping,
+            active_well_numbers_list=active_nums,
+            active_well_locations_list=active_locs,
+            reaction_labware_slot=1,
+            reaction_well_volume_ul=500,
+        )
+        phase2_transfer_path = out_dir / "transfers_lcms_phase2.csv"
+        phase2_stock_path = out_dir / "LCMS_Prep_stock_solutions_phase2.csv"
+        phase2_transfers.to_csv(phase2_transfer_path, index=False)
+        phase2_stock_df.to_csv(phase2_stock_path, index=False)
+        outputs["phase2_transfers"] = phase2_transfer_path
+        outputs["phase2_stock"] = phase2_stock_path
+        phase2_data = (phase2_transfers, active_nums, active_locs)
+
+    if mode == "both" and phase1_data and phase2_data:
+        phase1_transfers, active_nums, active_locs, solvent_stock_dict = phase1_data
+        combined_transfers = populate_reaction_aliquot(
+            phase1_transfers.copy(),
+            active_nums,
+            active_locs,
+        )
+        combined_stock_df = build_stock_solutions_df(
+            solvent_stock_dict,
+            active_nums,
+            active_locs,
+            reaction_labware_slot=1,
+            reaction_well_volume_ul=500,
+        )
+        combined_transfer_path = out_dir / "transfers_lcms_sample_prep.csv"
+        combined_stock_path = out_dir / "LCMS_Prep_stock_solutions.csv"
+        combined_transfers.to_csv(combined_transfer_path, index=False)
+        combined_stock_df.to_csv(combined_stock_path, index=False)
+        outputs["combined_transfers"] = combined_transfer_path
+        outputs["combined_stock"] = combined_stock_path
+
+    return outputs
+
+
+def _cli_parser():
+    parser = argparse.ArgumentParser(
+        description="Generate LCMS prep transfer files for dilution (phase1) and reaction aliquots (phase2).",
+    )
+    parser.add_argument("--exp-df", type=Path, required=True, help="experiment_df.csv with Run DC column")
+    parser.add_argument("--well-map", type=Path, required=True, help="well_plate_mapping.csv")
+    parser.add_argument(
+        "--mode",
+        choices=["phase1", "phase2", "both"],
+        default="both",
+        help=(
+            "Which outputs to generate: phase1 (dilution solvent only), "
+            "phase2 (reaction aliquots only), or both (also emits legacy combined files)."
+        ),
+    )
+    parser.add_argument("--out-dir", type=Path, required=True, help="Destination folder for CSV outputs")
+    return parser
+
+
+def main(argv=None):
+    if argv is None and len(sys.argv) == 1:
+        exp_df_dir = filedialog.askopenfilename(title='Select the DC experiment_df.csv', filetypes=[("CSV files", "*.csv")])
+        exp_df = pd.read_csv(exp_df_dir)
+
+        filedialog.askopenfilename(title='Select the labware_information.csv', filetypes=[("CSV files", "*.csv")])
+
+        well_mapping_dir = filedialog.askopenfilename(title='select well_plate_mapping.csv', filetypes=[("CSV files", "*.csv")])
+        well_mapping = pd.read_csv(well_mapping_dir)
+
+        out_dir = Path(filedialog.askdirectory(title='select output directory'))
+
+        outputs = write_phase_outputs(exp_df, well_mapping, out_dir, mode="both")
+    else:
+        args = _cli_parser().parse_args(argv)
+        exp_df = pd.read_csv(args.exp_df)
+        well_mapping = pd.read_csv(args.well_map)
+        outputs = write_phase_outputs(exp_df, well_mapping, args.out_dir, mode=args.mode)
+
+    for label, path in outputs.items():
+        print(f"{label}: {path}")
 
 
 if __name__ == "__main__":
-    exp_df_dir = filedialog.askopenfilename(title = 'Select the DC experiment_df.csv',filetypes=[("CSV files", "*.csv")])
-    exp_df = pd.read_csv(exp_df_dir)
-
-
-    labware_info_dir = filedialog.askopenfilename(title = 'Select the labware_information.csv',filetypes=[("CSV files", "*.csv")])
-    labware_info = pd.read_csv(labware_info_dir)
-
-    well_mapping_dir = filedialog.askopenfilename(title = 'select well_plate_mapping.csv', filetypes=[("CSV files", "*.csv")])
-    well_mapping = pd.read_csv(well_mapping_dir)
-
-    out_dir = filedialog.askdirectory(title = 'select output directory')
-
-
-
-    transfers_df, stock_df = main_loop(exp_df, well_mapping)
-
-    out_path_stocks = os.path.join(out_dir, "LCMS_Prep_stock_solutions.csv")
-    stock_df.to_csv(out_path_stocks, index=False)
-    print(f"Saved stock solutions to: {out_path_stocks}")
-
-    out_path_transfers = os.path.join(out_dir, "transfers_lcms_sample_prep.csv")
-    transfers_df.to_csv(out_path_transfers, index=False)
-    print(f"Saved stock solutions to: {out_path_transfers}")
+    main()
 
 
 

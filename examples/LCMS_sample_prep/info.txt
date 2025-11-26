@@ -21,8 +21,15 @@ The script takes inputs of:
 3) well_plate_mapping.csv (default mapping for HTE Echem well plate, where well 1 = A1, Well 2 = B1, ... Well 40 = E8)
 
 The outputs are:
-1) LCMS_Prep_stock_solutions.csv (used for 'stock_solutions.csv' for Opentrons_protocol_Generator)
-2) 'transfers_lcms_sample_prep.csv' (used for 'transfers.csv' for Opentrons_Protocol_Generator)
+Phase 1 (dilution solvent only):
+    - LCMS_Prep_stock_solutions_phase1.csv (solvent vials in slot 8 feeding receivers in slots 2, 4, 5)
+    - transfers_lcms_phase1.csv
+Phase 2 (reaction aliquots):
+    - LCMS_Prep_stock_solutions_phase2.csv (reaction wells in slot 1 feeding receivers in slots 2, 4, 5)
+    - transfers_lcms_phase2.csv
+Both phases (legacy combined files still emitted):
+    - LCMS_Prep_stock_solutions.csv
+    - transfers_lcms_sample_prep.csv
 
 NOTE: Opentrons_Protocol_Generator also needs labware information.csv as an input.
 
