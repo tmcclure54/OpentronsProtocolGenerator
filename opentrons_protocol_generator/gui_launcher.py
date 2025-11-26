@@ -77,6 +77,32 @@ def launch_gui():
 
     def run_full():
         try:
+            phase1 = lcms_phase1_var.get()
+            phase2 = lcms_phase2_var.get()
+            generate_lcms_protocol = lcms_protocol_var.get()
+
+            lcms_requested = phase1 or phase2 or generate_lcms_protocol
+            if generate_lcms_protocol and not (phase1 or phase2):
+                messagebox.showerror("Error", "Select at least one LCMS phase when generating protocols.")
+                return
+
+            if generate_lcms_protocol:
+                labware_info_val = lcms_labware_entry.get().strip()
+                if not labware_info_val:
+                    messagebox.showerror(
+                        "Error",
+                        "labware info - LCMS Prep is required when generating protocols.",
+                    )
+                    return
+                labware_info_path = Path(labware_info_val)
+                if not labware_info_path.exists():
+                    messagebox.showerror("Error", f"labware info not found: {labware_info_path}")
+                    return
+            else:
+                labware_info_path = None
+
+            lcms_mode = "both" if phase1 and phase2 else "phase1" if phase1 else "phase2"
+
             outputs = run_full_pipeline(
                 bayes_csv=Path(bayes_entry.get()),
                 all_possible_stocks_csv=Path(all_stocks_entry.get()),
@@ -92,6 +118,18 @@ def launch_gui():
                 generate_protocol=protocol_var.get(),
                 generate_stock_prep=stock_prep_var.get(),
             )
+
+            if lcms_requested:
+                lcms_outputs = lcms_prep.write_phase_outputs(
+                    pd.read_csv(bayes_entry.get()),
+                    pd.read_csv(map_entry.get()),
+                    Path(dest_entry.get()),
+                    mode=lcms_mode,
+                    generate_protocol=generate_lcms_protocol,
+                    labware_info=labware_info_path,
+                )
+                outputs.update(lcms_outputs)
+
             msg_lines = ["Pipeline complete:"]
             for name, path in outputs.items():
                 msg_lines.append(f"- {name}: {path}")
