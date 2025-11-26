@@ -45,6 +45,9 @@ def _organize_outputs(
     """
 
     arranged: dict[str, Path] = {}
+    dest_folder.mkdir(parents=True, exist_ok=True)
+    extras_dir = dest_folder / "extras"
+    organized_dirs = {"Reaction Setup", "LCMS_DilutionVialsPrep", "LCMS_ReactionDilutions", "extras"}
 
     def copy_output(src: Path | None, dest: Path, key: str) -> None:
         if src is None or not src.exists():
@@ -86,8 +89,31 @@ def _organize_outputs(
                 copy_output(outputs.get("combined_protocol"), phase2_dir / outputs.get("combined_protocol", Path("combined_protocol.py")).name, "combined_protocol")
         copy_output(lcms_labware, phase2_dir / "labware_information_LCMS_prep.csv", "lcms_labware_phase2")
 
+    for entry in dest_folder.iterdir():
+        if entry.name in organized_dirs:
+            continue
+        target = extras_dir / entry.name
+        extras_dir.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            if target.is_dir():
+                shutil.rmtree(target)
+            else:
+                target.unlink()
+        shutil.move(str(entry), target)
+
     for key, path in outputs.items():
-        arranged.setdefault(key, path)
+        if key in arranged:
+            continue
+        try:
+            relative = path.relative_to(dest_folder)
+        except ValueError:
+            arranged[key] = path
+            continue
+        if relative.parts and relative.parts[0] not in organized_dirs:
+            relocated = extras_dir / relative
+            arranged[key] = relocated if relocated.exists() else path
+        else:
+            arranged[key] = path
 
     return arranged
 
