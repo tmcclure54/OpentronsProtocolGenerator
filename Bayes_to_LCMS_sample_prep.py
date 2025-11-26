@@ -577,6 +577,9 @@ def write_phase_outputs(
         if labware_info is None:
             raise ValueError("labware_info is required when generate_protocol is True")
 
+        if not labware_info.exists():
+            raise FileNotFoundError(f"labware_info not found: {labware_info}")
+
         outputs.update(_generate_protocols_for_outputs(outputs, labware_info))
 
     return outputs
