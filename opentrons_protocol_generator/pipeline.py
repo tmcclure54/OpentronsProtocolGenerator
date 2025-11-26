@@ -108,7 +108,7 @@ def run_full_pipeline(
     )
 
     if generate_protocol:
-        proto_out = dest_folder / "opentrons_protocol.py"
+        proto_out = dest_folder / "OpentronsProtocol_Reaction_Setup.py"
         run_protocol_stage(
             bridge_outputs["stocks"],
             bridge_outputs["labware"],

@@ -491,14 +491,14 @@ def _generate_protocols_for_outputs(outputs: dict[str, Path], labware_info: Path
     protocol_outputs: dict[str, Path] = {}
 
     proto_targets = [
-        ("phase1", "phase1_stock", "phase1_transfers"),
-        ("phase2", "phase2_stock", "phase2_transfers"),
-        ("combined", "combined_stock", "combined_transfers"),
+        ("phase1", "phase1_stock", "phase1_transfers", "OpentronsProtocol_DilutionVialsPrep.py"),
+        ("phase2", "phase2_stock", "phase2_transfers", "OpentronsProtocol_ReactionDilutionPrep.py"),
+        ("combined", "combined_stock", "combined_transfers", "opentrons_protocol_combined.py"),
     ]
 
-    for prefix, stock_key, transfer_key in proto_targets:
+    for prefix, stock_key, transfer_key, filename in proto_targets:
         if stock_key in outputs and transfer_key in outputs:
-            dest = outputs[transfer_key].with_name(f"opentrons_protocol_{prefix}.py")
+            dest = outputs[transfer_key].with_name(filename)
             pipeline.run_protocol_stage(outputs[stock_key], labware_info, outputs[transfer_key], dest)
             protocol_outputs[f"{prefix}_protocol"] = dest
 

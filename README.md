@@ -20,7 +20,7 @@ Outputs land in `./outputs` by default:
 - `all_stock_solutions_locations.csv`
 - `labware information.csv`
 - `transfers.csv`
-- `opentrons_protocol.py` (if protocol generation enabled)
+- `OpentronsProtocol_Reaction_Setup.py` (if protocol generation enabled)
 - `stock_prep/stock_prep_masses.csv` (if `--stock-prep`)
 
 ### Run individual tools (CLI)
@@ -31,7 +31,7 @@ Outputs land in `./outputs` by default:
   ```
 * Protocol generator only:
   ```bash
-  python OpentronsProtocolGenerator_V1.1.py --stocks ./outputs/all_stock_solutions_locations.csv --labware ./outputs/labware\ information.csv --transfers ./outputs/transfers.csv --dest ./outputs/opentrons_protocol.py
+  python OpentronsProtocolGenerator_V1.1.py --stocks ./outputs/all_stock_solutions_locations.csv --labware ./outputs/labware\ information.csv --transfers ./outputs/transfers.csv --dest ./outputs/OpentronsProtocol_Reaction_Setup.py
   ```
 * Stock prep masses only:
   ```bash
@@ -67,7 +67,7 @@ To automatically build Opentrons protocol files for each stock/transfer pair, in
 python Bayes_to_LCMS_sample_prep.py --bayes-csv <bayes_optimizer.csv> --well-map <well_plate_mapping.csv> --labware-info <labware_information.csv> --generate-protocol --out-dir ./outputs
 ```
 
-Protocol generation will emit `opentrons_protocol_phase1.py`, `opentrons_protocol_phase2.py`, and/or `opentrons_protocol_combined.py` alongside the CSV files, depending on the `--mode` selected.
+Protocol generation will emit `OpentronsProtocol_DilutionVialsPrep.py`, `OpentronsProtocol_ReactionDilutionPrep.py`, and/or `opentrons_protocol_combined.py` alongside the CSV files, depending on the `--mode` selected.
 
 Outputs by mode:
 
