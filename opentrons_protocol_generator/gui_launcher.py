@@ -54,6 +54,12 @@ def launch_gui():
     )
     dest_entry = add_file_row("Output directory", str(ROOT / "outputs"), lambda e: _browse_dir(e, "Select output directory"))
 
+    reaction_row = ttk.Frame(frm)
+    reaction_row.pack(fill=tk.X, pady=2)
+    ttk.Label(reaction_row, text="Reaction name (prefix)", width=28, anchor="w").pack(side=tk.LEFT)
+    reaction_name_entry = ttk.Entry(reaction_row, width=68)
+    reaction_name_entry.pack(side=tk.LEFT, expand=True, fill=tk.X)
+
     ttk.Separator(frm, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=6)
 
     protocol_var = tk.BooleanVar(value=True)
@@ -103,6 +109,8 @@ def launch_gui():
 
             lcms_mode = "both" if phase1 and phase2 else "phase1" if phase1 else "phase2"
 
+            reaction_name = reaction_name_entry.get().strip()
+
             outputs = run_full_pipeline(
                 bayes_csv=Path(bayes_entry.get()),
                 all_possible_stocks_csv=Path(all_stocks_entry.get()),
@@ -117,6 +125,7 @@ def launch_gui():
                 receiving_labware_title="ecmcustom_40_wellplate_881.3ul",
                 generate_protocol=protocol_var.get(),
                 generate_stock_prep=stock_prep_var.get(),
+                reaction_name=reaction_name,
             )
 
             if lcms_requested:
@@ -127,6 +136,7 @@ def launch_gui():
                     mode=lcms_mode,
                     generate_protocol=generate_lcms_protocol,
                     labware_info=labware_info_path,
+                    reaction_name=reaction_name,
                 )
                 outputs.update(lcms_outputs)
 
@@ -178,6 +188,7 @@ def launch_gui():
 
             labware_info_val = lcms_labware_entry.get().strip()
             labware_info = Path(labware_info_val) if labware_info_val else None
+            reaction_name = reaction_name_entry.get().strip()
 
             generate_protocol = lcms_protocol_var.get()
             if generate_protocol and labware_info is None:
@@ -194,6 +205,7 @@ def launch_gui():
                 mode=mode,
                 generate_protocol=generate_protocol,
                 labware_info=labware_info,
+                reaction_name=reaction_name,
             )
 
             msg_lines = ["LCMS sample prep complete:"]

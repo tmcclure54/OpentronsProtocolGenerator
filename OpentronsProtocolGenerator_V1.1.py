@@ -2,6 +2,7 @@ import argparse
 import math
 import re
 import sys
+from pathlib import Path
 
 import pandas as pd
 import tkinter as tk
@@ -226,13 +227,17 @@ def _extract_mix_params(op_row: pd.Series, pip_max_ul: float, total_vol_ul: floa
 # ---------------------------------------------------
 
 def generate_protocol(stock_data: pd.DataFrame, labware_data: pd.DataFrame, operation_data: pd.DataFrame, save_path: str):
+    destination = Path(save_path)
+    filename_stem = destination.stem
+    protocol_name = filename_stem[:-len("_OTProtocol")] if filename_stem.endswith("_OTProtocol") else filename_stem
+
     # Build labware section
     content = [
         "from opentrons import protocol_api",
         "",
         "metadata = {",
         "    'apiLevel': '2.15',",
-        "    'protocolName': 'Automatic Protocol',",
+        f"    'protocolName': '{protocol_name}',",
         "    'author': 'Generated'",
         "}",
         "",
