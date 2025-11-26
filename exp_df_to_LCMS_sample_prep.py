@@ -15,7 +15,7 @@ The dilution factors are:
 65 uL dilution 2 -> 1000 mL (LCMS Sample)
 
 The script takes inputs of:
-1) experiment_df.csv (where 'Run DC' = True for all wells to analyze).
+1) Bayes optimizer CSV (rows with a well_number are analyzed).
 2) labware information.csv (a single default file with the following mapping:
     labware_title,type,location
     20mlscintvials_12_wellplate_20000ul,labware,8
@@ -44,26 +44,51 @@ NOTE: Opentrons_Protocol_Generator also needs labware information.csv as an inpu
 """
 
 
-
-def find_all_active_wells(exp_df):
-
-    # rows where RUN DC is True
-    mask = exp_df['Run DC'] # mask = new dataframe consisting only of rows where 'RUN DC' is TRUE
-
-    exp_df_run_dc = exp_df[mask]
-
-    # corresponding well numbers (as a Python list of ints)
-    active_well_numbers_list = exp_df_run_dc['Well Number'].astype(int).tolist()
-
-    return active_well_numbers_list
+def _require_column(df: pd.DataFrame, *, candidates, context: str) -> str:
+    """Return the first matching column name (case-insensitive) or raise."""
+    for col in df.columns:
+        if col.strip().lower() in candidates:
+            return col
+    raise ValueError(
+        f"{context} is missing a required column; expected one of: {sorted(candidates)}"
+    )
 
 
-def get_active_well_locations(exp_df, well_mapping):
-    """Return (well_numbers, well_locations) for wells with Run DC == True."""
-    active_well_numbers_list = find_all_active_wells(exp_df)
+def find_all_active_wells(bayes_df: pd.DataFrame) -> list[int]:
+    """Return all well_numbers present in the Bayes optimizer CSV."""
+    well_col = _require_column(
+        bayes_df,
+        candidates={"well_number", "well number"},
+        context="Bayes optimizer CSV",
+    )
 
-    active_locations_df = well_mapping[well_mapping['well_number'].isin(active_well_numbers_list)].copy()
-    active_well_locations_list = active_locations_df['well_location'].astype(str).str.strip().tolist()
+    active_wells = bayes_df[bayes_df[well_col].notna()][well_col]
+    if active_wells.empty:
+        raise ValueError("No active wells found in the Bayes optimizer CSV (well_number is empty).")
+
+    return active_wells.astype(int).tolist()
+
+
+def get_active_well_locations(bayes_df: pd.DataFrame, well_mapping: pd.DataFrame):
+    """Return (well_numbers, well_locations) for wells present in the Bayes optimizer CSV."""
+    active_well_numbers_list = find_all_active_wells(bayes_df)
+
+    well_num_col = _require_column(
+        well_mapping,
+        candidates={"well_number", "well number"},
+        context="well_plate_mapping.csv",
+    )
+    well_loc_col = _require_column(
+        well_mapping,
+        candidates={"well_location", "well location"},
+        context="well_plate_mapping.csv",
+    )
+
+    active_locations_df = well_mapping[well_mapping[well_num_col].isin(active_well_numbers_list)].copy()
+    if active_locations_df.empty:
+        raise ValueError("No active wells could be mapped using well_plate_mapping.csv.")
+
+    active_well_locations_list = active_locations_df[well_loc_col].astype(str).str.strip().tolist()
 
     return active_well_numbers_list, active_well_locations_list
 
@@ -384,9 +409,9 @@ def build_stock_solutions_df(solvent_stock_dict,
     return stock_df
 
 
-def build_phase1_transfers(exp_df, well_mapping):
+def build_phase1_transfers(bayes_df, well_mapping):
     """Build dilution-solvent-only transfers and solvent stock data."""
-    active_well_numbers_list, active_well_locations_list = get_active_well_locations(exp_df, well_mapping)
+    active_well_numbers_list, active_well_locations_list = get_active_well_locations(bayes_df, well_mapping)
     solvent_stock_dict, solvent_op_assignments = calculate_solvent_needs(active_well_numbers_list)
 
     transfers_df = create_blank_transfers_df()
@@ -402,7 +427,7 @@ def build_phase1_transfers(exp_df, well_mapping):
     return transfers_df, solvent_stock_df, active_well_numbers_list, active_well_locations_list, solvent_stock_dict
 
 
-def build_phase2_transfers(exp_df,
+def build_phase2_transfers(bayes_df,
                            well_mapping,
                            *,
                            active_well_numbers_list=None,
@@ -412,7 +437,7 @@ def build_phase2_transfers(exp_df,
                            reaction_well_volume_ul=500):
     """Build reaction-aliquot-only transfers and reaction stock data."""
     if active_well_numbers_list is None or active_well_locations_list is None:
-        active_well_numbers_list, active_well_locations_list = get_active_well_locations(exp_df, well_mapping)
+        active_well_numbers_list, active_well_locations_list = get_active_well_locations(bayes_df, well_mapping)
 
     transfers_df = starting_transfers_df.copy() if starting_transfers_df is not None else create_blank_transfers_df()
     transfers_df = populate_reaction_aliquot(
@@ -432,10 +457,10 @@ def build_phase2_transfers(exp_df,
 
 
 
-def main_loop(exp_df, well_mapping):
-    phase1_transfers, _, active_well_numbers_list, active_well_locations_list, solvent_stock_dict = build_phase1_transfers(exp_df, well_mapping)
+def main_loop(bayes_df, well_mapping):
+    phase1_transfers, _, active_well_numbers_list, active_well_locations_list, solvent_stock_dict = build_phase1_transfers(bayes_df, well_mapping)
     combined_transfers, _, _, _ = build_phase2_transfers(
-        exp_df,
+        bayes_df,
         well_mapping,
         active_well_numbers_list=active_well_numbers_list,
         active_well_locations_list=active_well_locations_list,
@@ -458,7 +483,7 @@ def main_loop(exp_df, well_mapping):
 
 
 
-def write_phase_outputs(exp_df, well_mapping, out_dir: Path, mode: str = "both"):
+def write_phase_outputs(bayes_df, well_mapping, out_dir: Path, mode: str = "both"):
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs = {}
 
@@ -467,7 +492,7 @@ def write_phase_outputs(exp_df, well_mapping, out_dir: Path, mode: str = "both")
 
     if mode in {"phase1", "both"}:
         phase1_transfers, phase1_stock_df, active_nums, active_locs, solvent_stock_dict = build_phase1_transfers(
-            exp_df,
+            bayes_df,
             well_mapping,
         )
         phase1_transfer_path = out_dir / "transfers_lcms_phase1.csv"
@@ -482,7 +507,7 @@ def write_phase_outputs(exp_df, well_mapping, out_dir: Path, mode: str = "both")
         active_nums = phase1_data[1] if phase1_data else None
         active_locs = phase1_data[2] if phase1_data else None
         phase2_transfers, phase2_stock_df, active_nums, active_locs = build_phase2_transfers(
-            exp_df,
+            bayes_df,
             well_mapping,
             active_well_numbers_list=active_nums,
             active_well_locations_list=active_locs,
@@ -525,7 +550,7 @@ def _cli_parser():
     parser = argparse.ArgumentParser(
         description="Generate LCMS prep transfer files for dilution (phase1) and reaction aliquots (phase2).",
     )
-    parser.add_argument("--exp-df", type=Path, required=True, help="experiment_df.csv with Run DC column")
+    parser.add_argument("--bayes-csv", type=Path, required=True, help="Bayes optimizer CSV with well_number column")
     parser.add_argument("--well-map", type=Path, required=True, help="well_plate_mapping.csv")
     parser.add_argument(
         "--mode",
@@ -542,8 +567,8 @@ def _cli_parser():
 
 def main(argv=None):
     if argv is None and len(sys.argv) == 1:
-        exp_df_dir = filedialog.askopenfilename(title='Select the DC experiment_df.csv', filetypes=[("CSV files", "*.csv")])
-        exp_df = pd.read_csv(exp_df_dir)
+        bayes_df_dir = filedialog.askopenfilename(title='Select the Bayes optimizer CSV', filetypes=[("CSV files", "*.csv")])
+        bayes_df = pd.read_csv(bayes_df_dir)
 
         filedialog.askopenfilename(title='Select the labware_information.csv', filetypes=[("CSV files", "*.csv")])
 
@@ -552,12 +577,12 @@ def main(argv=None):
 
         out_dir = Path(filedialog.askdirectory(title='select output directory'))
 
-        outputs = write_phase_outputs(exp_df, well_mapping, out_dir, mode="both")
+        outputs = write_phase_outputs(bayes_df, well_mapping, out_dir, mode="both")
     else:
         args = _cli_parser().parse_args(argv)
-        exp_df = pd.read_csv(args.exp_df)
+        bayes_df = pd.read_csv(args.bayes_csv)
         well_mapping = pd.read_csv(args.well_map)
-        outputs = write_phase_outputs(exp_df, well_mapping, args.out_dir, mode=args.mode)
+        outputs = write_phase_outputs(bayes_df, well_mapping, args.out_dir, mode=args.mode)
 
     for label, path in outputs.items():
         print(f"{label}: {path}")
