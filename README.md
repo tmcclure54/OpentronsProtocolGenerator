@@ -61,6 +61,14 @@ Generate dilution-solvent (phase 1) and reaction-aliquot (phase 2) transfer file
 python Bayes_to_LCMS_sample_prep.py --bayes-csv <bayes_optimizer.csv> --well-map <well_plate_mapping.csv> --out-dir ./outputs --mode <phase1|phase2|both>
 ```
 
+To automatically build Opentrons protocol files for each stock/transfer pair, include labware metadata and set the flag:
+
+```bash
+python Bayes_to_LCMS_sample_prep.py --bayes-csv <bayes_optimizer.csv> --well-map <well_plate_mapping.csv> --labware-info <labware_information.csv> --generate-protocol --out-dir ./outputs
+```
+
+Protocol generation will emit `opentrons_protocol_phase1.py`, `opentrons_protocol_phase2.py`, and/or `opentrons_protocol_combined.py` alongside the CSV files, depending on the `--mode` selected.
+
 Outputs by mode:
 
 * `phase1`: `transfers_lcms_phase1.csv` and `LCMS_Prep_stock_solutions_phase1.csv` (solvent vials in slot 8 feeding receiving labware in slots 2, 4, and 5).

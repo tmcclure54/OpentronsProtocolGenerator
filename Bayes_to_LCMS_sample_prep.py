@@ -4,6 +4,8 @@ from tkinter import filedialog
 import pandas as pd
 import sys
 
+from opentrons_protocol_generator import pipeline
+
 
 """
 Assuming a starting concentration of [substrate] = 0.05 M,
@@ -483,7 +485,35 @@ def main_loop(bayes_df, well_mapping):
 
 
 
-def write_phase_outputs(bayes_df, well_mapping, out_dir: Path, mode: str = "both"):
+def _generate_protocols_for_outputs(outputs: dict[str, Path], labware_info: Path) -> dict[str, Path]:
+    """Generate Opentrons protocol files for any stock/transfer pairs in outputs."""
+
+    protocol_outputs: dict[str, Path] = {}
+
+    proto_targets = [
+        ("phase1", "phase1_stock", "phase1_transfers"),
+        ("phase2", "phase2_stock", "phase2_transfers"),
+        ("combined", "combined_stock", "combined_transfers"),
+    ]
+
+    for prefix, stock_key, transfer_key in proto_targets:
+        if stock_key in outputs and transfer_key in outputs:
+            dest = outputs[transfer_key].with_name(f"opentrons_protocol_{prefix}.py")
+            pipeline.run_protocol_stage(outputs[stock_key], labware_info, outputs[transfer_key], dest)
+            protocol_outputs[f"{prefix}_protocol"] = dest
+
+    return protocol_outputs
+
+
+def write_phase_outputs(
+    bayes_df,
+    well_mapping,
+    out_dir: Path,
+    *,
+    mode: str = "both",
+    generate_protocol: bool = False,
+    labware_info: Path | None = None,
+):
     out_dir.mkdir(parents=True, exist_ok=True)
     outputs = {}
 
@@ -543,6 +573,15 @@ def write_phase_outputs(bayes_df, well_mapping, out_dir: Path, mode: str = "both
         outputs["combined_transfers"] = combined_transfer_path
         outputs["combined_stock"] = combined_stock_path
 
+    if generate_protocol:
+        if labware_info is None:
+            raise ValueError("labware_info is required when generate_protocol is True")
+
+        if not labware_info.exists():
+            raise FileNotFoundError(f"labware_info not found: {labware_info}")
+
+        outputs.update(_generate_protocols_for_outputs(outputs, labware_info))
+
     return outputs
 
 
@@ -552,6 +591,12 @@ def _cli_parser():
     )
     parser.add_argument("--bayes-csv", type=Path, required=True, help="Bayes optimizer CSV with well_number column")
     parser.add_argument("--well-map", type=Path, required=True, help="well_plate_mapping.csv")
+    parser.add_argument("--labware-info", type=Path, help="labware_information.csv for protocol generation")
+    parser.add_argument(
+        "--generate-protocol",
+        action="store_true",
+        help="Also generate Opentrons protocols for each emitted stock/transfer pair",
+    )
     parser.add_argument(
         "--mode",
         choices=["phase1", "phase2", "both"],
@@ -582,7 +627,17 @@ def main(argv=None):
         args = _cli_parser().parse_args(argv)
         bayes_df = pd.read_csv(args.bayes_csv)
         well_mapping = pd.read_csv(args.well_map)
-        outputs = write_phase_outputs(bayes_df, well_mapping, args.out_dir, mode=args.mode)
+        if args.generate_protocol and not args.labware_info:
+            raise SystemExit("--labware-info is required when --generate-protocol is set")
+
+        outputs = write_phase_outputs(
+            bayes_df,
+            well_mapping,
+            args.out_dir,
+            mode=args.mode,
+            generate_protocol=args.generate_protocol,
+            labware_info=args.labware_info,
+        )
 
     for label, path in outputs.items():
         print(f"{label}: {path}")
