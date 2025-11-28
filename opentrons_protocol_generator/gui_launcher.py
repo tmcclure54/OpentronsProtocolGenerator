@@ -138,15 +138,15 @@ def launch_gui():
         return ent
 
     bayes_entry = add_file_row("Bayes optimizer CSV", "", lambda e: _browse_file(e, "Select bayes CSV"))
-    all_stocks_entry = add_file_row("all_possible_stocks.csv", "", lambda e: _browse_file(e, "Select all_possible_stocks.csv"))
-    map_entry = add_file_row("well_plate_mapping.csv", "", lambda e: _browse_file(e, "Select well_plate_mapping.csv"))
-    catalog_entry = add_file_row("stock_labware_catalog.csv", "", lambda e: _browse_file(e, "Select stock_labware_catalog.csv"))
+    all_stocks_entry = add_file_row("all_possible_stocks.csv", str(ROOT / "defaults" / "all_possible_stocks.csv"), lambda e: _browse_file(e, "Select all_possible_stocks.csv"))
+    map_entry = add_file_row("well_plate_mapping.csv", str(ROOT / r"defaults/well_plate_mapping.csv"), lambda e: _browse_file(e, "Select well_plate_mapping.csv"))
+    catalog_entry = add_file_row("stock_labware_catalog.csv", str(ROOT / r"defaults/stock_labware_catalog.csv"), lambda e: _browse_file(e, "Select stock_labware_catalog.csv"))
     lcms_labware_entry = add_file_row(
         "labware info - LCMS Prep",
         "",
         lambda e: _browse_file(e, "Select labware information.csv for LCMS prep"),
     )
-    dest_entry = add_file_row("Output directory", str(ROOT / "outputs"), lambda e: _browse_dir(e, "Select output directory"))
+    dest_entry = add_file_row("Output directory", "", lambda e: _browse_dir(e, "Select output directory"))
 
     reaction_row = ttk.Frame(frm)
     reaction_row.pack(fill=tk.X, pady=2)
