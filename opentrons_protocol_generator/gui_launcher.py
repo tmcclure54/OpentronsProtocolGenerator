@@ -143,7 +143,7 @@ def launch_gui():
     catalog_entry = add_file_row("stock_labware_catalog.csv", str(ROOT / r"defaults/stock_labware_catalog.csv"), lambda e: _browse_file(e, "Select stock_labware_catalog.csv"))
     lcms_labware_entry = add_file_row(
         "labware info - LCMS Prep",
-        "",
+        str(ROOT / "defaults/LCMS_Prep_labware information.csv"),
         lambda e: _browse_file(e, "Select labware information.csv for LCMS prep"),
     )
     dest_entry = add_file_row("Output directory", "", lambda e: _browse_dir(e, "Select output directory"))
@@ -158,7 +158,7 @@ def launch_gui():
 
     protocol_var = tk.BooleanVar(value=True)
     ttk.Checkbutton(frm, text="Generate Opentrons protocol", variable=protocol_var).pack(anchor="w")
-    stock_prep_var = tk.BooleanVar(value=False)
+    stock_prep_var = tk.BooleanVar(value=True)
     ttk.Checkbutton(frm, text="Create stock prep CSV", variable=stock_prep_var).pack(anchor="w")
 
     ttk.Separator(frm, orient=tk.HORIZONTAL).pack(fill=tk.X, pady=6)
@@ -168,7 +168,7 @@ def launch_gui():
     lcms_phase2_var = tk.BooleanVar(value=True)
     ttk.Checkbutton(frm, text="Emit phase 1 outputs", variable=lcms_phase1_var).pack(anchor="w")
     ttk.Checkbutton(frm, text="Emit phase 2 outputs", variable=lcms_phase2_var).pack(anchor="w")
-    lcms_protocol_var = tk.BooleanVar(value=False)
+    lcms_protocol_var = tk.BooleanVar(value=True)
     ttk.Checkbutton(
         frm,
         text="Generate LCMS prep Opentrons protocols",
