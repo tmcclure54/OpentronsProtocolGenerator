@@ -469,9 +469,20 @@ def run_pipeline(
                 )
             return float(conc_val)
 
+        benzamide_contents = "benzamide"
+        if solvent == "MeCN" and equiv_bz > 5:
+            # Higher solubility stock is needed in MeCN when benzamide equivalents exceed 5.
+            benzamide_contents = "benzamide_high_conc"
+
         conc_sub = get_conc("substrate")
         conc_salt = get_conc(salt_name)
-        conc_bz = get_conc("benzamide")
+
+        if benzamide_contents == "benzamide_high_conc" and (solvent, benzamide_contents) not in stock_lookup:
+            raise ValueError(
+                "Benzamide >5 equiv in MeCN requires 'benzamide_high_conc' stock, "
+                "but no matching row was found in all_possible_stocks.csv."
+            )
+        conc_bz = get_conc(benzamide_contents)
 
         V_sub = V_total * c_sub / conc_sub
         V_salt = V_total * c_salt / conc_salt
@@ -514,12 +525,12 @@ def run_pipeline(
         })
 
         # Benzamide
-        k_bz = add_usage(solvent, "benzamide", conc_bz)
+        k_bz = add_usage(solvent, benzamide_contents, conc_bz)
         stock_usage[k_bz] += V_bz
         component_records.append({
             "well_number": well_num,
             "receiving well location": recv_well,
-            "component": "benzamide",
+            "component": benzamide_contents,
             "stock_key": k_bz,
             "volume_ul": V_bz,
         })
