@@ -11,6 +11,7 @@ DMF,benzamide,0.5
 DMSO,benzamide,0.5
 NMP,benzamide,0.5
 MeCN,benzamide,0.5
+MeCN,benzamide_high_conc,0.75
 DMF,NaOTf,0.4
 DMSO,NaOTf,0.4
 NMP,NaOTf,0.4

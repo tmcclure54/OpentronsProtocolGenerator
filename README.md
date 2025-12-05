@@ -16,6 +16,10 @@ python -m opentrons_protocol_generator.pipeline full \
   --dest ./outputs --stock-prep [--reaction-name <prefix>]
 ```
 
+If you want a starting point for the `--all-stocks` input, the repository ships with `defaults/all_possible_stocks.csv`. This
+defaults file now includes a high-concentration benzamide stock in MeCN (`benzamide_high_conc` at 0.75 M) intended for workflows
+that need very nucleophile-rich conditions (e.g., `equiv_nucleophile > 5`).
+
 Outputs land in `./outputs` by default:
 - `all_stock_solutions_locations.csv`
 - `labware information.csv`
