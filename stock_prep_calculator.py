@@ -8,6 +8,7 @@ from tkinter import filedialog
 mw_dict = {
     'substrate': 185.26,
     'benzamide': 121.1366,
+    'benzamide_high_conc': 121.1366,
     'KPF6': 184.0625,
     'LiBF4': 151.905,
     'NaOTf': 156.05,
