@@ -7,11 +7,11 @@ DMF,none,
 DMSO,none,
 NMP,none,
 MeCN,none,
-DMF,benzamide,0.5
-DMSO,benzamide,0.5
-NMP,benzamide,0.5
-MeCN,benzamide,0.5
-MeCN,benzamide_high_conc,0.75
+DMF,benzamide,1.0
+DMSO,benzamide,1.0
+NMP,benzamide,1.0
+MeCN,benzamide,0.4
+MeCN_DMSO,benzamide,1.0
 DMF,NaOTf,0.4
 DMSO,NaOTf,0.4
 NMP,NaOTf,0.4
