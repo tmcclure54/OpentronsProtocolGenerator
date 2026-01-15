@@ -456,11 +456,12 @@ def run_pipeline(
 
         V_total = float(total_volume_ul)
 
-        def get_conc(contents: str) -> float:
-            key = (solvent, contents)
+        def get_conc(contents: str, solvent_override: Optional[str] = None) -> float:
+            lookup_solvent = solvent if solvent_override is None else solvent_override
+            key = (lookup_solvent, contents)
             if key not in stock_lookup:
                 raise ValueError(
-                    f"No stock found in all_possible_stocks.csv for solvent={solvent}, contents={contents}"
+                    f"No stock found in all_possible_stocks.csv for solvent={lookup_solvent}, contents={contents}"
                 )
             conc_val = stock_lookup[key]
             if pd.isna(conc_val):
@@ -470,18 +471,9 @@ def run_pipeline(
             return float(conc_val)
 
         benzamide_contents = "benzamide"
-        if solvent == "MeCN" and equiv_bz > 5:
-            # Higher solubility stock is needed in MeCN when benzamide equivalents exceed 5.
-            benzamide_contents = "benzamide_high_conc"
-
+        benzamide_solvent = solvent
         conc_sub = get_conc("substrate")
         conc_salt = get_conc(salt_name)
-
-        if benzamide_contents == "benzamide_high_conc" and (solvent, benzamide_contents) not in stock_lookup:
-            raise ValueError(
-                "Benzamide >5 equiv in MeCN requires 'benzamide_high_conc' stock, "
-                "but no matching row was found in all_possible_stocks.csv."
-            )
         conc_bz = get_conc(benzamide_contents)
 
         V_sub = V_total * c_sub / conc_sub
@@ -489,6 +481,17 @@ def run_pipeline(
         V_bz = V_total * c_bz / conc_bz
 
         V_components = V_sub + V_salt + V_bz
+        if V_components > V_total + 1e-6 and solvent == "MeCN":
+            benzamide_solvent = "MeCN_DMSO"
+            if (benzamide_solvent, benzamide_contents) not in stock_lookup:
+                raise ValueError(
+                    "MeCN requires 'MeCN_DMSO' benzamide stock to fit volume, "
+                    "but no matching row was found in all_possible_stocks.csv."
+                )
+            conc_bz = get_conc(benzamide_contents, solvent_override=benzamide_solvent)
+            V_bz = V_total * c_bz / conc_bz
+            V_components = V_sub + V_salt + V_bz
+
         if V_components > V_total + 1e-6:
             raise ValueError(
                 f"Component volumes exceed total volume in well_number={well_num}: "
@@ -525,7 +528,7 @@ def run_pipeline(
         })
 
         # Benzamide
-        k_bz = add_usage(solvent, benzamide_contents, conc_bz)
+        k_bz = add_usage(benzamide_solvent, benzamide_contents, conc_bz)
         stock_usage[k_bz] += V_bz
         component_records.append({
             "well_number": well_num,
