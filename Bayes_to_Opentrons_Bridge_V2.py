@@ -475,13 +475,21 @@ def run_pipeline(
         conc_sub = get_conc("substrate")
         conc_salt = get_conc(salt_name)
         conc_bz = get_conc(benzamide_contents)
+        if solvent == "MeCN" and c_bz > conc_bz:
+            benzamide_solvent = "MeCN_DMSO"
+            if (benzamide_solvent, benzamide_contents) not in stock_lookup:
+                raise ValueError(
+                    "MeCN requires 'MeCN_DMSO' benzamide stock to meet target concentration, "
+                    "but no matching row was found in all_possible_stocks.csv."
+                )
+            conc_bz = get_conc(benzamide_contents, solvent_override=benzamide_solvent)
 
         V_sub = V_total * c_sub / conc_sub
         V_salt = V_total * c_salt / conc_salt
         V_bz = V_total * c_bz / conc_bz
 
         V_components = V_sub + V_salt + V_bz
-        if V_components > V_total + 1e-6 and solvent == "MeCN":
+        if V_components > V_total + 1e-6 and solvent == "MeCN" and benzamide_solvent == "MeCN":
             benzamide_solvent = "MeCN_DMSO"
             if (benzamide_solvent, benzamide_contents) not in stock_lookup:
                 raise ValueError(
