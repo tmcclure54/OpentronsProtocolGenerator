@@ -1,0 +1,11 @@
+stock name,volume(ul),labware location,well location
+MeCN,12900,8,A1
+MeCN,12900,8,A2
+MeCN,12900,8,A3
+MeCN,12900,8,A4
+MeCN,12900,8,B1
+MeCN,12900,8,B2
+MeCN,12900,8,B3
+MeCN,12900,8,B4
+H2O,13250,8,C1
+H2O,9250,8,C2

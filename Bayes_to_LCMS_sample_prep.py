@@ -9,7 +9,7 @@ from opentrons_protocol_generator import pipeline
 
 """
 Assuming a starting concentration of [substrate] = 0.05 M,
-this protocol dilutes to a final concentration of [substrate] = 9.08E-6 M (9.08 uM).
+this protocol dilutes to a final concentration of [substrate] = 9.83E^-6 M (9.83 uM).
 
 The dilution factors are:
 55 uL Reaction -> 1000 mL (dilution 1)
@@ -231,7 +231,7 @@ def populate_dilution_solvent(transfers_df,
     to transfers_df, using precomputed vial assignments (no splitting across vials).
     """
     # Must match the patterns used in calculate_solvent_needs
-    MeCN_receiving_labware_ops = [(4, 945), (5, 945), (2, 440)]
+    MeCN_receiving_labware_ops = [(4, 945), (5, 945), (2, 435)]
     Water_receiving_labware_ops = [(2, 500)]
 
     mecn_assignments = solvent_op_assignments['MeCN']
