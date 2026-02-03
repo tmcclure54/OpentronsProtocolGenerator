@@ -14,7 +14,7 @@ from tkinter import filedialog, messagebox, simpledialog
 # Parameters (defaults)
 # ==========================
 
-DEFAULT_TOTAL_VOLUME_UL = 475   # total reaction volume per well
+DEFAULT_TOTAL_VOLUME_UL = 550  # total reaction volume per well
 DEFAULT_SUBSTRATE_M = 0.05        # target substrate concentration in reaction (M)
 DEFAULT_SALT_M = 0.10             # target salt concentration in reaction (M)
 DEFAULT_MAX_FILL_FRACTION = 0.9   # do not fill vials above this fraction
